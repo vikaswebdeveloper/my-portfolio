@@ -101,18 +101,16 @@ header.site.scrolled .bar {
 .head-actions { justify-self: end; display: flex; align-items: center; gap: .6rem; }
 .head-actions .btn { padding: .62rem 1.25rem; font-size: .93rem; }
 @keyframes head-drop { from { opacity: 0; transform: translateY(-26px) scale(.96); } to { opacity: 1; transform: none; } }
-.logo { display: inline-flex; align-items: center; gap: .65rem; font-weight: 750; font-size: 1.15rem; letter-spacing: -.03em; cursor: pointer; user-select: none; }
-.logo svg { width: 38px; height: 38px; overflow: visible; transition: transform .5s var(--ease), filter .3s; }
-.logo .arm { transition: transform .4s var(--ease); transform-box: fill-box; }
-.logo:hover svg { transform: rotate(-8deg) scale(1.08); filter: drop-shadow(0 6px 12px color-mix(in srgb, var(--accent) 45%, transparent)); }
-.logo:hover .arm-up { transform: translate(2px, -3px); }
-.logo:hover .arm-down { transform: translate(2px, 3px); }
-.logo .dot { transform-box: fill-box; transform-origin: center; }
-.logo:hover .dot { animation: blink .8s steps(2) infinite; }
-@keyframes blink { 50% { opacity: 0; } }
-.logo.spin svg { animation: logo-spin .7s var(--ease); }
-@keyframes logo-spin { 0% { transform: scale(1); } 40% { transform: scale(.8) rotate(-90deg); } 100% { transform: scale(1) rotate(360deg); } }
-.logo .word span { color: var(--accent); }
+.logo { display: inline-flex; align-items: center; gap: .6rem; cursor: pointer; user-select: none; }
+.logo-hk, .logo-mark { display: block; width: auto; transition: transform .5s var(--ease), filter .35s; }
+.logo-hk { height: 34px; }
+.logo-mark { height: 40px; }
+.logo:hover .logo-hk, .logo:hover .logo-mark { transform: scale(1.06); filter: drop-shadow(0 4px 14px rgba(0, 200, 255, .55)); }
+.logo.spin .logo-hk, .logo.spin .logo-mark { animation: logo-pop .7s var(--ease); }
+@keyframes logo-pop { 0% { transform: scale(1); } 35% { transform: scale(.82) skewX(-10deg); filter: brightness(1.4); } 100% { transform: scale(1); } }
+/* Wordmark in the spirit of the artwork: spaced capitals */
+.logo .word { font-weight: 750; font-size: .72rem; letter-spacing: .2em; text-transform: uppercase; color: var(--text); }
+.logo .word span { color: inherit; }
 
 nav.main { display: flex; align-items: center; justify-content: center; }
 nav.main .links { display: flex; align-items: center; gap: .1rem; } /* not positioned: the pill and mega menu are placed against the whole bar */
@@ -617,10 +615,6 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
 .glance { align-self: center; position: relative; }
 .glance::after { content: ""; position: absolute; inset: auto -14px -14px auto; width: 100%; height: 100%; border-radius: inherit; z-index: -1; background: var(--grad); opacity: .22; filter: blur(22px); }
 .glance h3 { margin-bottom: .6rem; }
-/* The HK logo: the K's arms open slightly on hover */
-.logo .h-bar { transition: transform .4s var(--ease); transform-box: fill-box; transform-origin: left center; }
-.logo:hover .h-bar { transform: scaleX(1.12); }
-
 /* A lone team member gets a wide horizontal card */
 @media (min-width: 37.5em) {
   .team-grid:has(.member:only-child) { grid-template-columns: minmax(0, 780px); }

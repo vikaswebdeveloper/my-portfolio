@@ -16,7 +16,7 @@ portfolio/
 └─ assets/
    ├─ css/style.css        Theme + components
    ├─ js/main.js           Config, header/footer, theme toggle, animations
-   └─ img/logo.svg         Logo / favicon
+   └─ img/logo-mark.webp   Logo (header/footer), favicon-32.png / favicon.ico / apple-touch-icon.png
 ```
 
 ## Customise

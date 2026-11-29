@@ -110,26 +110,18 @@ const track = (name) => { try { window.plausible && window.plausible(name); } ca
 html.dataset.theme = localStorage.getItem("theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
 
 /* ---------- Logo (K monogram, animated via CSS) ---------- */
-const logoSVG = (id) => `
-<svg viewBox="0 0 40 40" fill="none" aria-hidden="true">
-  <defs><linearGradient id="${id}" x1="3" y1="2" x2="37" y2="38" gradientUnits="userSpaceOnUse"><stop stop-color="#6A4DFF"/><stop offset="1" stop-color="#00B4D8"/></linearGradient></defs>
-  <rect x=".75" y=".75" width="38.5" height="38.5" rx="10.5" fill="#12163A" stroke="url(#${id})" stroke-width="1.5"/>
-  <g stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" fill="none">
-    <path class="h-stem" d="M9 10.5v19M17 10.5v19" stroke="#fff"/>
-    <path class="h-bar" d="M9 20h8" stroke="#fff"/>
-    <path class="k-stem" d="M22.5 10.5v19" stroke="#2DD4F0"/>
-    <path class="arm arm-up" d="M22.5 21 31 10.5" stroke="#2DD4F0"/>
-    <path class="arm arm-down" d="M25.8 18 31 29.5" stroke="#2DD4F0"/>
-  </g>
-</svg>`;
-const brandWord = () => { const [first, ...rest] = SITE.brand.split(" "); return rest.length ? `${first} <span>${rest.join(" ")}</span>` : `${first.slice(0, -1)}<span>${first.slice(-1)}</span>`; };
-const logo = (id) => `<a class="logo" href="${homeHref}" aria-label="${SITE.brand} home">${logoSVG(id)}<span class="word">${brandWord()}</span></a>`;
+const logoImg = (full) => full
+  ? `<img class="logo-mark" src="${root}assets/img/logo-mark.webp" alt="" width="560" height="217" decoding="async">`
+  : `<img class="logo-hk" src="${root}assets/img/logo-hk.webp" alt="" width="420" height="229" decoding="async">`;
+// The artwork already contains "HK", so the live wordmark carries the rest of the name (it also adapts to light and dark mode)
+const brandWord = () => { const rest = SITE.brand.split(" ").slice(1).join(" ") || SITE.brand; return `<span>${rest}</span>`; };
+const logo = (full = false) => `<a class="logo" href="${homeHref}" aria-label="${SITE.brand} home">${logoImg(full)}<span class="word">${brandWord()}</span></a>`;
 const link = (href, text, extra = "") => `<a href="${root}${href || ""}${root || href ? "" : "./"}" ${extra}>${text}</a>`;
 
 /* ---------- Header ---------- */
 document.body.insertAdjacentHTML("afterbegin", `
 <header class="site" id="site-header"><div class="bar">
-  ${logo("lg-h")}
+  ${logo()}
   <nav class="main">
     <div class="links" id="links">
       ${NAV.map(([t, h]) => `<a class="link ${isActive(h) ? "active" : ""}" href="${root}${h}">${t}</a>`).join("")}
@@ -153,7 +145,7 @@ document.body.insertAdjacentHTML("beforeend", `
 <footer class="site"><div class="container">
   <div class="foot-grid">
     <div class="foot-brand">
-      ${logo("lg-f")}
+      ${logo(true)}
       <p>${SITE.tagline}. Building fast, reliable products for startups and businesses.</p>
       <div class="badge" style="margin:0"><i></i> Available for new projects</div>
     </div>
