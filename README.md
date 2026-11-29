@@ -1,4 +1,4 @@
-# Kodeva — Freelance Portfolio
+# HK Developers — Company website
 
 Lightweight static site: plain HTML/CSS/JS, no dependencies, no build step.
 
@@ -20,11 +20,17 @@ portfolio/
 ```
 
 ## Customise
+- **Team members:** the `TEAM` list at the top of `assets/js/main.js` (one object per person: name, role, photo, bio, skills, links). The Home and About pages update automatically.
 - **Name, email, links, brand:** the `SITE` block at the top of `assets/js/main.js` (header, footer and contact details update everywhere).
 - **Menus and footer links:** the `NAV`, `EXPLORE`, `PROJECTS`, `LEGAL` lists in the same file.
+- **Domain:** before going live, find-and-replace `https://your-domain.com` with your real address (used in `sitemap.xml`, `robots.txt`, canonical links and the link-preview tags of every page).
+- **Link previews:** every page has Open Graph / Twitter tags; the preview image is `assets/img/og-image.png` (1200x630).
+- **WhatsApp button:** uses `SITE.phone` (and opens a prefilled chat). It hides while the footer is on screen.
+- **Analytics:** set `SITE.plausibleDomain` (after adding the site at plausible.io). Cookieless, honours Do Not Track, and records two events: "Contact form sent" and "WhatsApp click". Leave empty to keep analytics off.
+- **Images:** project screenshots are WebP (about half the size of the old JPEGs).
 - **Colours:** CSS variables at the top of `assets/css/style.css`.
 - **Page text:** edit each `.html` file. Items marked “sample”, “add” or “Your Name” are placeholders.
-- The brand name also appears in each page's `<title>`; find-and-replace `Kodeva` to rename fully.
+- The brand name also appears in each page's `<title>`; find-and-replace `HK Developers` to rename fully.
 
 ## Add a project
 1. Copy any folder in `projects/` (e.g. `goride`) to `projects/<new-name>/` and edit it.

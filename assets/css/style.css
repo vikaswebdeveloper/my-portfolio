@@ -32,7 +32,7 @@
 
 /* ============ Base ============ */
 * { box-sizing: border-box; margin: 0; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; scroll-padding-top: 6.5rem; } /* smooth scrolling; anchors stop below the floating navbar */
 body {
   font: 16px/1.7 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   background: var(--bg); color: var(--text);
@@ -115,7 +115,7 @@ header.site.scrolled .bar {
 .logo .word span { color: var(--accent); }
 
 nav.main { display: flex; align-items: center; justify-content: center; }
-nav.main .links { position: relative; display: flex; align-items: center; gap: .1rem; }
+nav.main .links { display: flex; align-items: center; gap: .1rem; } /* not positioned: the pill and mega menu are placed against the whole bar */
 nav.main a.link { position: relative; z-index: 1; color: var(--muted); font-size: .95rem; padding: .55rem .95rem; border-radius: 999px; transition: color .25s, background .2s; }
 nav.main a.link:hover { color: var(--text); }
 nav.main a.link.active { color: var(--accent); }
@@ -129,7 +129,9 @@ nav.main .links > .more-btn, nav.main .dropdown .more-btn { position: relative; 
 nav.main { height: 100%; }
 nav.main .links { height: 100%; }
 .dropdown { height: 100%; display: flex; align-items: center; }
-nav.main button.link { font: inherit; font-size: .97rem; font-weight: 500; background: none; border: 0; cursor: pointer; display: inline-flex; align-items: center; gap: .4rem; }
+nav.main button.link { font: inherit; font-size: .95rem; font-weight: 400; color: var(--muted); padding: .55rem .95rem; border-radius: 999px; background: none; border: 0; cursor: pointer; display: inline-flex; align-items: center; gap: .4rem; transition: color .25s; }
+nav.main button.link:hover, .dropdown.open button.link { color: var(--text); }
+nav.main button.link.active { color: var(--accent); }
 .more-btn svg { transition: transform .3s var(--ease); }
 .dropdown.open .more-btn svg { transform: rotate(180deg); }
 .dropdown .menu {
@@ -199,7 +201,7 @@ nav.main button.link { font: inherit; font-size: .97rem; font-weight: 500; backg
 .menu-btn.open span::before { transform: translateY(5px) rotate(45deg); }
 .menu-btn.open span::after { transform: translateY(-5px) rotate(-45deg); }
 
-@media (max-width: 73.75em) and (min-width: 56.3125em) { .head-actions .btn { display: none; } header.site .bar { grid-template-columns: auto 1fr auto; } nav.main a.link { padding: .55rem .7rem; } }
+@media (max-width: 73.75em) and (min-width: 56.3125em) { .head-actions .btn { display: none; } header.site .bar { grid-template-columns: auto 1fr auto; } nav.main a.link, nav.main button.link { padding: .55rem .7rem; } }
 @media (max-width: 56.25em) {
   .menu-btn { display: grid; }
   header.site .bar { grid-template-columns: 1fr auto; height: 58px; padding: 0 .7rem 0 1rem; }
@@ -596,3 +598,59 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
 /* Footer: columns may shrink below their content so large text never forces sideways scroll */
 .foot-grid > * { min-width: 0; }
 .foot-brand .badge { white-space: normal; max-width: 100%; }
+
+/* ============ Agency additions ============ */
+/* Team cards */
+.team-grid { grid-template-columns: repeat(auto-fill, minmax(min(290px, 100%), 380px)); justify-content: start; }
+.member { display: flex; flex-direction: column; align-items: flex-start; }
+.member .avatar-lg { width: 92px; height: 92px; border-radius: 26px; overflow: hidden; margin-bottom: 1.1rem; display: grid; place-items: center;
+  background: var(--grad); color: #fff; font-weight: 800; font-size: 1.7rem; letter-spacing: -.02em; box-shadow: 0 14px 30px -14px var(--accent);
+  transition: transform .4s var(--ease), border-radius .4s var(--ease); }
+.member .avatar-lg img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; }
+.member:hover .avatar-lg { transform: rotate(-4deg) scale(1.05); border-radius: 32px; }
+.member .role { display: block; margin-top: .25rem; font-size: .85rem; font-weight: 650; color: var(--accent); }
+.member .tags { margin-top: .9rem; }
+.member .social { margin-top: auto; padding-top: 1.1rem; display: flex; gap: 1rem; flex-wrap: wrap; }
+.member .social a { font-size: .88rem; font-weight: 600; color: var(--muted); transition: color .2s; }
+.member .social a:hover { color: var(--accent); }
+/* About: "at a glance" card replaces the old portrait */
+.glance { align-self: center; position: relative; }
+.glance::after { content: ""; position: absolute; inset: auto -14px -14px auto; width: 100%; height: 100%; border-radius: inherit; z-index: -1; background: var(--grad); opacity: .22; filter: blur(22px); }
+.glance h3 { margin-bottom: .6rem; }
+/* The HK logo: the K's arms open slightly on hover */
+.logo .h-bar { transition: transform .4s var(--ease); transform-box: fill-box; transform-origin: left center; }
+.logo:hover .h-bar { transform: scaleX(1.12); }
+
+/* A lone team member gets a wide horizontal card */
+@media (min-width: 37.5em) {
+  .team-grid:has(.member:only-child) { grid-template-columns: minmax(0, 780px); }
+  .member:only-child { display: grid; grid-template-columns: 148px 1fr; column-gap: 1.8rem; align-content: center; padding: 1.8rem; }
+  .member:only-child .avatar-lg { grid-row: 1 / span 5; width: 148px; height: 148px; border-radius: 34px; margin: 0; font-size: 2.4rem; }
+  .member:only-child .social { padding-top: .9rem; }
+}
+
+/* Respect people who ask their system for less motion: jump instead of gliding */
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* Contact page: the form and the info cards are the same height */
+.contact-split { align-items: stretch; }
+.contact-split #contact-form { display: flex; flex-direction: column; gap: 1rem; }
+.contact-split #contact-form .grow { flex: 1; display: flex; flex-direction: column; }
+.contact-split #contact-form .grow textarea { flex: 1; min-height: 150px; }
+.contact-split > .grid { grid-auto-rows: 1fr; align-content: stretch; }
+
+/* WhatsApp quick-contact button: site gradient, with a WhatsApp-green chat icon so it is instantly recognisable */
+.wa { position: fixed; left: 1.2rem; bottom: 1.2rem; z-index: 40; display: inline-flex; align-items: center; gap: .6rem; padding: .42rem 1.15rem .42rem .45rem;
+  border-radius: 999px; background: var(--grad); color: #fff; font-weight: 650; font-size: .92rem; line-height: 1;
+  box-shadow: 0 16px 32px -14px var(--accent);
+  opacity: 0; transform: translateY(18px); animation: wa-in .7s 1s var(--ease) forwards;
+  transition: transform .3s var(--ease), box-shadow .3s, opacity .3s; }
+.wa .wa-ico { width: 36px; height: 36px; flex: none; border-radius: 50%; display: grid; place-items: center; background: #25D366; box-shadow: 0 0 0 2px rgba(255, 255, 255, .85); }
+.wa .wa-ico svg { width: 22px; height: 22px; }
+.wa::after { content: ""; position: absolute; inset: 0; border-radius: inherit; border: 2px solid var(--accent); opacity: 0; animation: wa-ring 2.8s 2.2s ease-out infinite; pointer-events: none; }
+.wa:hover { transform: translateY(-3px) scale(1.03); box-shadow: 0 20px 38px -14px var(--accent); }
+.wa.away { opacity: 0 !important; pointer-events: none; transform: translateY(18px); animation: none; }
+@keyframes wa-in { to { opacity: 1; transform: none; } }
+@keyframes wa-ring { 0% { opacity: .55; transform: scale(1); } 70%, 100% { opacity: 0; transform: scale(1.35); } }
+@media (max-width: 37.5em) { .wa { padding: 0; width: 56px; height: 56px; justify-content: center; left: 1rem; bottom: 1rem; } .wa .wa-text { display: none; } .wa .wa-ico { width: 40px; height: 40px; } .wa .wa-ico svg { width: 25px; height: 25px; } }
+@media (prefers-reduced-motion: reduce) { .wa { animation: none; opacity: 1; transform: none; } .wa::after { display: none; } }

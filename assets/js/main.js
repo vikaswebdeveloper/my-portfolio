@@ -2,16 +2,34 @@
    EDIT YOUR DETAILS HERE — everything else updates automatically
    ========================================================== */
 const SITE = {
-  brand: "Kodeva",                       // studio / freelance brand name
-  tagline: "Full-stack & AI web development",
-  owner: "Vikas Shah",
+  brand: "HK Developers",                // company name (shown in the header, footer and page titles)
+  tagline: "Web, mobile & AI development studio",
+  owner: "HK Developers",
   email: "shahv7411@gmail.com",
   github: "https://github.com/vikaswebdeveloper",
   linkedin: "https://linkedin.com/in/vikasvpp",
   phone: "+91 73032 88076",
   location: "Delhi, India · Working worldwide",
+  plausibleDomain: "",                   // privacy-friendly analytics: set to your site's domain (e.g. "hkdevelopers.in") after adding it at plausible.io; empty = off
   web3formsKey: "201a05b9-3fc3-4f71-b2be-e0d5d6ee208f", // get a free key at web3forms.com
 };
+
+/* ==========================================================
+   TEAM: add one object per member and the cards on the Home
+   and About pages update automatically.
+   photo: path from the site root (or leave "" to show initials)
+   ========================================================== */
+const TEAM = [
+  {
+    name: "Vikas Shah",
+    role: "Co-founder · Full-stack & AI developer",
+    photo: "assets/img/vikas.webp",
+    bio: "MERN-stack and AI developer. Leads the architecture and delivery of full-stack apps, booking platforms and AI tools.",
+    skills: ["React", "Next.js", "Node.js", "Python", "AI / LLM"],
+    github: "https://github.com/vikaswebdeveloper",
+    linkedin: "https://linkedin.com/in/vikasvpp",
+  },
+];
 
 // Links are clean folder URLs ("about/" = about/index.html); "" means Home.
 const PROJECTS = [
@@ -27,7 +45,7 @@ const PROJECTS = [
 ];
 const EXPLORE = [
   ["Home", ""], ["About", "about/"], ["Services", "services/"],
-  ["Pricing", "pricing/"], ["Experience", "experience/"], ["Clients", "clients/"],
+  ["Pricing", "pricing/"], ["Journey", "experience/"], ["Clients", "clients/"],
   ["Reviews", "reviews/"], ["FAQ", "faq/"], ["Contact", "contact/"],
 ];
 const LEGAL = [
@@ -46,7 +64,7 @@ const NAV = [
   ["Services", "services/"],
   ["Pricing", "pricing/"],
   ["About", "about/"],
-  ["Experience", "experience/"],
+  ["Journey", "experience/"],
   ["Reviews", "reviews/"],
 ];
 // Group = [icon, title, subtitle, [[label, link], ...]]
@@ -80,20 +98,32 @@ const menuHTML = ({ label, groups }) => `
         </div>
       </div>`;
 
+/* ---------- Analytics: Plausible (no cookies, no personal data). Off until SITE.plausibleDomain is set; honours Do Not Track ---------- */
+if (SITE.plausibleDomain && navigator.doNotTrack !== "1" && /^https?:$/.test(location.protocol) && !/^(localhost|127\.)/.test(location.hostname)) {
+  const sc = document.createElement("script");
+  sc.defer = true; sc.dataset.domain = SITE.plausibleDomain; sc.src = "https://plausible.io/js/script.js";
+  document.head.append(sc);
+}
+const track = (name) => { try { window.plausible && window.plausible(name); } catch (e) { /* analytics must never break the page */ } };
+
 /* ---------- Theme (saved choice, else system) ---------- */
 html.dataset.theme = localStorage.getItem("theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
 
 /* ---------- Logo (K monogram, animated via CSS) ---------- */
 const logoSVG = (id) => `
 <svg viewBox="0 0 40 40" fill="none" aria-hidden="true">
-  <defs><linearGradient id="${id}" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse"><stop stop-color="#5B4BFF"/><stop offset="1" stop-color="#00B8D9"/></linearGradient></defs>
-  <rect width="40" height="40" rx="11" fill="url(#${id})"/>
-  <path d="M13 10v20" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/>
-  <path class="arm arm-up" d="M26 10.5 15.5 20" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/>
-  <path class="arm arm-down" d="M15.5 20 26 29.5" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/>
-  <circle class="dot" cx="30" cy="20" r="2" fill="#fff"/>
+  <defs><linearGradient id="${id}" x1="3" y1="2" x2="37" y2="38" gradientUnits="userSpaceOnUse"><stop stop-color="#6A4DFF"/><stop offset="1" stop-color="#00B4D8"/></linearGradient></defs>
+  <rect x=".75" y=".75" width="38.5" height="38.5" rx="10.5" fill="#12163A" stroke="url(#${id})" stroke-width="1.5"/>
+  <g stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path class="h-stem" d="M9 10.5v19M17 10.5v19" stroke="#fff"/>
+    <path class="h-bar" d="M9 20h8" stroke="#fff"/>
+    <path class="k-stem" d="M22.5 10.5v19" stroke="#2DD4F0"/>
+    <path class="arm arm-up" d="M22.5 21 31 10.5" stroke="#2DD4F0"/>
+    <path class="arm arm-down" d="M25.8 18 31 29.5" stroke="#2DD4F0"/>
+  </g>
 </svg>`;
-const logo = (id) => `<a class="logo" href="${homeHref}" aria-label="${SITE.brand} home">${logoSVG(id)}<span class="word">${SITE.brand.slice(0, -1)}<span>${SITE.brand.slice(-1)}</span></span></a>`;
+const brandWord = () => { const [first, ...rest] = SITE.brand.split(" "); return rest.length ? `${first} <span>${rest.join(" ")}</span>` : `${first.slice(0, -1)}<span>${first.slice(-1)}</span>`; };
+const logo = (id) => `<a class="logo" href="${homeHref}" aria-label="${SITE.brand} home">${logoSVG(id)}<span class="word">${brandWord()}</span></a>`;
 const link = (href, text, extra = "") => `<a href="${root}${href || ""}${root || href ? "" : "./"}" ${extra}>${text}</a>`;
 
 /* ---------- Header ---------- */
@@ -210,7 +240,12 @@ menuBtn.onclick = () => {
 /* ---------- Floating navbar: shrinks and gains depth once the page is scrolled (it always stays visible) ---------- */
 const siteHeader = document.getElementById("site-header");
 let headTick = false;
-const headScroll = () => { headTick = false; siteHeader.classList.toggle("scrolled", scrollY > 16); };
+const headScroll = () => {
+  headTick = false;
+  const was = siteHeader.classList.contains("scrolled"), now = scrollY > 16;
+  siteHeader.classList.toggle("scrolled", now);
+  if (was !== now && typeof followPill === "function") followPill(); // the bar changes width: keep the highlight on its link
+};
 addEventListener("scroll", () => { if (!headTick) { headTick = true; requestAnimationFrame(headScroll); } }, { passive: true });
 headScroll();
 
@@ -225,19 +260,28 @@ const placePill = (el, instant) => {
   if (instant) pill.style.transition = "none";
   pill.style.width = el.offsetWidth + "px";
   pill.style.height = el.offsetHeight + "px";
-  pill.style.transform = `translate(${el.offsetLeft}px, -50%)`;
+  const bar = links.closest(".bar").getBoundingClientRect(), r = el.getBoundingClientRect();
+  pill.style.transform = `translate(${r.left - bar.left}px, -50%)`;
   pill.style.opacity = 1;
   if (instant) { void pill.offsetWidth; pill.style.transition = ""; }
 };
 const restPill = (instant) => placePill(links.querySelector("a.link.active, .more-btn.active"), instant);
+let hoverEl = null;
+const currentEl = () => hoverEl || links.querySelector("a.link.active, .more-btn.active");
 navItems.forEach((el) => {
-  el.addEventListener("mouseenter", () => placePill(el));
-  el.addEventListener("focus", () => placePill(el));
+  el.addEventListener("mouseenter", () => { hoverEl = el; placePill(el); });
+  el.addEventListener("focus", () => { hoverEl = el; placePill(el); });
 });
-links.addEventListener("mouseleave", () => restPill());
-links.addEventListener("focusout", () => restPill());
+links.addEventListener("mouseleave", () => { hoverEl = null; restPill(); });
+links.addEventListener("focusout", () => { hoverEl = null; restPill(); });
+// While the bar animates its width (on scroll) the links move, so re-place the highlight every frame until it settles
+function followPill() {
+  const end = performance.now() + 750;
+  (function frame() { placePill(currentEl(), true); if (performance.now() < end) requestAnimationFrame(frame); })();
+}
 restPill(true);
-addEventListener("resize", () => restPill(true));
+links.closest(".bar").addEventListener("animationend", () => restPill(true)); // the bar scales in on load: measure after it settles
+addEventListener("resize", () => placePill(currentEl(), true));
 addEventListener("load", () => restPill(true));
 document.fonts?.ready.then(() => restPill(true));
 document.getElementById("to-top").onclick = () => scrollTo({ top: 0, behavior: "smooth" });
@@ -247,6 +291,21 @@ document.querySelectorAll("[data-site]").forEach((el) => {
   el.textContent = SITE[el.dataset.site];
   if (el.tagName === "A" && el.dataset.site === "email") el.href = "mailto:" + SITE.email;
   if (el.tagName === "A" && el.dataset.site === "phone") el.href = "tel:" + SITE.phone.replace(/\s/g, "");
+});
+
+/* ---------- Team cards: <div class="grid team-grid" data-team></div> is filled from the TEAM list ---------- */
+document.querySelectorAll("[data-team]").forEach((box) => {
+  const initials = (n) => n.split(" ").map((w) => w[0]).slice(0, 2).join("").toUpperCase();
+  const social = (m) => [["GitHub", m.github], ["LinkedIn", m.linkedin]].filter(([, u]) => u)
+    .map(([t, u]) => `<a href="${u}" target="_blank" rel="noopener" aria-label="${m.name} on ${t}">${t} ↗</a>`).join("");
+  box.innerHTML = TEAM.map((m) => `
+    <article class="card member">
+      <div class="avatar-lg">${m.photo ? `<img src="${root}${m.photo}" alt="Portrait of ${m.name}" loading="lazy">` : `<span>${initials(m.name)}</span>`}</div>
+      <h3>${m.name}</h3><span class="role">${m.role}</span>
+      <p>${m.bio}</p>
+      <div class="tags">${(m.skills || []).map((t) => `<span class="tag">${t}</span>`).join("")}</div>
+      <div class="social">${social(m)}</div>
+    </article>`).join("");
 });
 
 /* ---------- Scroll reveal with stagger ---------- */
@@ -377,7 +436,7 @@ if (form) {
       });
       const data = await res.json();
       if (!res.ok || !data.success) throw new Error(data.message || "Request failed");
-      form.reset();
+      form.reset(); track("Contact form sent");
       say("Thanks! Your message is on its way. I'll reply within 24 hours.", true);
     } catch (err) {
       say("Sorry, that didn't send. Please try again or email " + SITE.email + ".", false);
@@ -391,6 +450,17 @@ if (form) {
 const bar = document.createElement("div"); bar.className = "progress"; document.body.prepend(bar);
 const fab = document.createElement("button"); fab.className = "fab"; fab.setAttribute("aria-label", "Back to top"); fab.textContent = "↑";
 fab.onclick = () => scrollTo({ top: 0, behavior: "smooth" }); document.body.append(fab);
+// Quick contact: a WhatsApp button (number comes from SITE.phone). It hides while the footer is on screen.
+const wa = document.createElement("a");
+wa.className = "wa"; wa.target = "_blank"; wa.rel = "noopener";
+wa.href = `https://wa.me/${SITE.phone.replace(/\D/g, "")}?text=${encodeURIComponent("Hi " + SITE.brand + ", I'd like to discuss a project.")}`;
+wa.setAttribute("aria-label", "Chat with us on WhatsApp");
+wa.innerHTML = `<span class="wa-ico"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/><g transform="translate(6.6 6.5) scale(.45)"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" fill="#fff" stroke-width="2.2"/></g></svg></span><span class="wa-text">Chat with us</span>`;
+wa.addEventListener("click", () => track("WhatsApp click"));
+document.body.append(wa);
+const footEl = document.querySelector("footer.site");
+if (footEl) new IntersectionObserver(([e]) => wa.classList.toggle("away", e.isIntersecting)).observe(footEl);
+
 const onScroll = () => {
   const max = document.documentElement.scrollHeight - innerHeight;
   bar.style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;
