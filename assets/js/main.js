@@ -1,5 +1,5 @@
 /* ==========================================================
-   EDIT YOUR DETAILS HERE — everything else updates automatically
+   EDIT YOUR DETAILS HERE - everything else updates automatically
    ========================================================== */
 const SITE = {
   brand: "HK Developers",                // company name (shown in the header, footer and page titles)
@@ -406,7 +406,7 @@ if (form) {
   const btn = form.querySelector("button[type=submit]");
   const say = (msg, ok) => { status.textContent = msg; status.style.color = ok ? "#16a34a" : "#dc2626"; };
   const openMailApp = (d) => {
-    const body = `${d.get("message")}\n\nService: ${d.get("service")}\nBudget: ${d.get("budget")}\n— ${d.get("name")} (${d.get("email")})`;
+    const body = `${d.get("message")}\n\nService: ${d.get("service")}\nBudget: ${d.get("budget")}\n- ${d.get("name")} (${d.get("email")})`;
     location.href = `mailto:${SITE.email}?subject=${encodeURIComponent("Project enquiry from " + d.get("name"))}&body=${encodeURIComponent(body)}`;
   };
   form.onsubmit = async (e) => {

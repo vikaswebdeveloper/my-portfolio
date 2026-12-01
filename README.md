@@ -1,4 +1,4 @@
-# HK Developers — Company website
+# HK Developers - Company website
 
 Lightweight static site: plain HTML/CSS/JS, no dependencies, no build step.
 
