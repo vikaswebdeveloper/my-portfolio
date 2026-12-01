@@ -648,3 +648,23 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
 @keyframes wa-ring { 0% { opacity: .55; transform: scale(1); } 70%, 100% { opacity: 0; transform: scale(1.35); } }
 @media (max-width: 37.5em) { .wa { padding: 0; width: 56px; height: 56px; justify-content: center; left: 1rem; bottom: 1rem; } .wa .wa-text { display: none; } .wa .wa-ico { width: 40px; height: 40px; } .wa .wa-ico svg { width: 25px; height: 25px; } }
 @media (prefers-reduced-motion: reduce) { .wa { animation: none; opacity: 1; transform: none; } .wa::after { display: none; } }
+
+/* ============ Projects: grouped by solution ============ */
+.chip b { margin-left: .35rem; font-size: .72rem; font-weight: 700; padding: .05rem .45rem; border-radius: 999px; background: color-mix(in srgb, currentColor 14%, transparent); }
+.proj-group { padding: 0; margin-top: 3rem; }
+.proj-group:first-of-type { margin-top: 1rem; }
+.proj-group.hide { display: none; }
+.group-title { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.4rem; padding-bottom: 1.1rem; border-bottom: 1px solid var(--border); }
+.group-title .gicon { flex: none; width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center; font-size: 1.5rem; background: var(--accent-soft); transition: transform .4s var(--ease); }
+.proj-group:hover .gicon { transform: rotate(-6deg) scale(1.06); }
+.group-title h2 { font-size: clamp(1.35rem, 2.4vw, 1.8rem); letter-spacing: -.02em; }
+.group-title p { color: var(--muted); font-size: .95rem; margin-top: .2rem; }
+.group-title .gcount { margin-left: auto; flex: none; font-size: .78rem; font-weight: 650; color: var(--accent); background: var(--accent-soft); padding: .3rem .85rem; border-radius: 999px; }
+@media (max-width: 37.5em) { .group-title { flex-wrap: wrap; } .group-title .gcount { margin-left: 0; } }
+/* Home: browse by solution */
+.cat-tiles { margin-bottom: 2rem; }
+.cat-tile { display: block; }
+.cat-tile .icon { margin-bottom: .8rem; }
+.cat-tile h3 { font-size: 1.05rem; }
+.cat-tile p { font-size: .88rem; }
+.cat-tile .count { display: inline-block; margin-top: .7rem; font-size: .78rem; font-weight: 700; color: var(--accent); }

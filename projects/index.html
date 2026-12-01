@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Projects — HK Developers</title>
-  <meta name="description" content="Live projects: full-stack apps, AI tools and business websites.">
+  <meta name="description" content="Live projects by solution: AI and chatbots, booking and scheduling, business software and commerce, and business websites.">
   <link rel="icon" href="../favicon.ico" sizes="48x48">
   <link rel="icon" href="../assets/img/favicon-32.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
@@ -27,69 +27,88 @@
   <section class="page-head"><div class="container">
     <div class="crumbs"><a href="../">Home</a> / Projects</div>
     <h1>Selected <span class="grad-text">work</span></h1>
-    <p class="lead">Nine live projects across three categories. Filter by type, then open a case study for the full story.</p>
+    <p class="lead">Ten live projects, grouped by what they solve. Pick an area, then open a case study for the full story.</p>
   </div></section>
 
   <section style="padding-top:2rem"><div class="container">
     <div class="filters">
-      <button class="chip on" data-filter="all">All</button>
-      <button class="chip" data-filter="fullstack">Full-stack apps</button>
-      <button class="chip" data-filter="ai">AI &amp; ML</button>
-      <button class="chip" data-filter="business">Business websites</button>
+      <button class="chip on" data-filter="all">All <b>10</b></button>
+      <button class="chip" data-filter="ai">AI &amp; chatbots <b>4</b></button>
+      <button class="chip" data-filter="booking">Booking &amp; scheduling <b>2</b></button>
+      <button class="chip" data-filter="software">Business software &amp; commerce <b>2</b></button>
+      <button class="chip" data-filter="websites">Business websites <b>2</b></button>
     </div>
 
-    <div class="grid">
-      <a class="card project" data-cat="fullstack" href="slotly/">
-        <div class="cover"><img src="../assets/img/projects/slotly.webp" alt="Slotly appointment booking home page screenshot" loading="lazy"></div>
-        <div class="body"><span class="cat">Full-stack app · Booking</span><h3>Slotly — Appointment Booking</h3><p>Live availability, Razorpay payments, ticket-based cancellations with refunds and an owner dashboard for clinics, grounds and studios.</p>
-        <div class="tags"><span class="tag">Next.js</span><span class="tag">Prisma</span><span class="tag">Razorpay</span><span class="tag">Realtime</span></div><span class="more">Case study <span>→</span></span></div>
+    <section class="proj-group" data-cat="ai" id="ai">
+      <div class="group-title"><span class="gicon">🤖</span><div><h2>AI &amp; chatbots</h2><p>Assistants that answer from your own data, and machine-learning tools that predict.</p></div><span class="gcount">4 projects</span></div>
+      <div class="grid four">
+      <a class="card project" href="standalone-chatbot/">
+        <div class="cover"><img src="../assets/img/projects/chatbot.webp" alt="Standalone Chatbot answering a shopper on a demo furniture store" loading="lazy"></div>
+        <div class="body"><span class="cat">AI &amp; chatbots · Shop assistant</span><h3>Standalone Chatbot</h3><p>An AI shopping assistant deployed per client: searches, compares, adds to cart and tracks orders on Shopify, WooCommerce or any site.</p>
+        <div class="tags"><span class="tag">LLM tools</span><span class="tag">Node.js</span><span class="tag">Preact</span><span class="tag">Shopify</span></div><span class="more">Case study <span>→</span></span></div>
       </a>
-      <a class="card project" data-cat="fullstack" href="business-manager/">
-        <div class="cover"><img src="../assets/img/projects/business-manager.webp" alt="Business Manager home page screenshot" loading="lazy"></div>
-        <div class="body"><span class="cat">Full-stack app · Business software</span><h3>Business Manager</h3><p>Trips, stock, payments, cheques, ledgers and profit and loss for a transport and trading business, with Excel export and a PWA.</p>
-        <div class="tags"><span class="tag">Next.js 16</span><span class="tag">Prisma</span><span class="tag">Recharts</span><span class="tag">PWA</span></div><span class="more">Case study <span>→</span></span></div>
-      </a>
-      <a class="card project" data-cat="fullstack" href="e-commerce/">
-        <div class="cover"><img src="../assets/img/projects/e-commerce.webp" alt="Shop e-commerce home page screenshot" loading="lazy"></div>
-        <div class="body"><span class="cat">Full-stack app</span><h3>Shop — E-commerce Platform</h3><p>A complete store with a customer storefront, an admin panel, Razorpay payments and a security-focused test suite.</p>
-        <div class="tags"><span class="tag">React</span><span class="tag">Node.js</span><span class="tag">Prisma</span><span class="tag">Razorpay</span></div><span class="more">Case study <span>→</span></span></div>
-      </a>
-      <a class="card project" data-cat="fullstack" href="goride/">
-        <div class="cover"><img src="../assets/img/projects/goride.webp" alt="GoRide home page screenshot" loading="lazy"></div>
-        <div class="body"><span class="cat">Full-stack app</span><h3>GoRide — Outstation Cabs</h3><p>One-way and round-trip intercity cab booking with route search, fare breakdown, accounts and Razorpay payments.</p>
-        <div class="tags"><span class="tag">Booking</span><span class="tag">Razorpay</span><span class="tag">Auth</span><span class="tag">Vercel</span></div><span class="more">Case study <span>→</span></span></div>
-      </a>
-      <a class="card project" data-cat="ai" href="rag-qa/">
+      <a class="card project" href="rag-qa/">
         <div class="cover"><img src="../assets/img/projects/rag-qa.webp" alt="RAG Q&amp;A home page screenshot" loading="lazy"></div>
-        <div class="body"><span class="cat">AI · RAG</span><h3>RAG Q&amp;A</h3><p>A document library you can question. Answers come only from the documents, with sources shown so every claim can be checked.</p>
+        <div class="body"><span class="cat">AI &amp; chatbots · RAG</span><h3>RAG Q&amp;A</h3><p>A document library you can question. Answers come only from the documents, with sources shown so every claim can be checked.</p>
         <div class="tags"><span class="tag">RAG</span><span class="tag">LLM</span><span class="tag">Vercel</span></div><span class="more">Case study <span>→</span></span></div>
       </a>
-      <a class="card project" data-cat="ai" href="learnhub/">
+      <a class="card project" href="learnhub/">
         <div class="cover"><img src="../assets/img/projects/learnhub.webp" alt="LearnHub home page screenshot" loading="lazy"></div>
-        <div class="body"><span class="cat">AI · Learning platform</span><h3>LearnHub — AI Course Platform</h3><p>Watch lectures and ask an AI tutor about any moment. Every answer links to the exact timestamp in the video.</p>
+        <div class="body"><span class="cat">AI &amp; chatbots · Learning platform</span><h3>LearnHub — AI Course Platform</h3><p>Watch lectures and ask an AI tutor about any moment. Every answer links to the exact timestamp in the video.</p>
         <div class="tags"><span class="tag">RAG</span><span class="tag">FastAPI</span><span class="tag">pgvector</span></div><span class="more">Case study <span>→</span></span></div>
       </a>
-      <a class="card project" data-cat="ai" href="mental-health-signal/">
+      <a class="card project" href="mental-health-signal/">
         <div class="cover"><img src="../assets/img/projects/mental-health-signal.webp" alt="Mental Health Signal screenshot" loading="lazy"></div>
-        <div class="body"><span class="cat">AI · Machine learning</span><h3>Mental Health Signal</h3><p>Student wellness analytics: predicts a 0–10 score from habits, screen time and stress. Not a diagnosis.</p>
+        <div class="body"><span class="cat">AI &amp; chatbots · Machine learning</span><h3>Mental Health Signal</h3><p>Student wellness analytics: predicts a 0–10 score from habits, screen time and stress. Not a diagnosis.</p>
         <div class="tags"><span class="tag">Random Forest</span><span class="tag">FastAPI</span><span class="tag">R² 0.92</span></div><span class="more">Case study <span>→</span></span></div>
       </a>
-      <a class="card project" data-cat="business" href="global-production/">
+      </div>
+    </section>
+    <section class="proj-group" data-cat="booking" id="booking">
+      <div class="group-title"><span class="gicon">📅</span><div><h2>Booking &amp; scheduling</h2><p>Platforms where customers pick a slot or a ride and pay online.</p></div><span class="gcount">2 projects</span></div>
+      <div class="grid">
+      <a class="card project" href="slotly/">
+        <div class="cover"><img src="../assets/img/projects/slotly.webp" alt="Slotly appointment booking home page screenshot" loading="lazy"></div>
+        <div class="body"><span class="cat">Booking · Appointments</span><h3>Slotly — Appointment Booking</h3><p>Live availability, Razorpay payments, ticket-based cancellations with refunds and an owner dashboard for clinics, grounds and studios.</p>
+        <div class="tags"><span class="tag">Next.js</span><span class="tag">Prisma</span><span class="tag">Razorpay</span><span class="tag">Realtime</span></div><span class="more">Case study <span>→</span></span></div>
+      </a>
+      <a class="card project" href="goride/">
+        <div class="cover"><img src="../assets/img/projects/goride.webp" alt="GoRide home page screenshot" loading="lazy"></div>
+        <div class="body"><span class="cat">Booking · Travel</span><h3>GoRide — Outstation Cabs</h3><p>One-way and round-trip intercity cab booking with route search, fare breakdown, accounts and Razorpay payments.</p>
+        <div class="tags"><span class="tag">Booking</span><span class="tag">Razorpay</span><span class="tag">Auth</span><span class="tag">Vercel</span></div><span class="more">Case study <span>→</span></span></div>
+      </a>
+      </div>
+    </section>
+    <section class="proj-group" data-cat="software" id="software">
+      <div class="group-title"><span class="gicon">🧾</span><div><h2>Business software &amp; commerce</h2><p>Tools that run a business day to day, and stores that sell online.</p></div><span class="gcount">2 projects</span></div>
+      <div class="grid">
+      <a class="card project" href="business-manager/">
+        <div class="cover"><img src="../assets/img/projects/business-manager.webp" alt="Business Manager home page screenshot" loading="lazy"></div>
+        <div class="body"><span class="cat">Business software · Operations</span><h3>Business Manager</h3><p>Trips, stock, payments, cheques, ledgers and profit and loss for a transport and trading business, with Excel export and a PWA.</p>
+        <div class="tags"><span class="tag">Next.js 16</span><span class="tag">Prisma</span><span class="tag">Recharts</span><span class="tag">PWA</span></div><span class="more">Case study <span>→</span></span></div>
+      </a>
+      <a class="card project" href="e-commerce/">
+        <div class="cover"><img src="../assets/img/projects/e-commerce.webp" alt="Shop e-commerce home page screenshot" loading="lazy"></div>
+        <div class="body"><span class="cat">Commerce · Online store</span><h3>Shop — E-commerce Platform</h3><p>A complete store with a customer storefront, an admin panel, Razorpay payments and a security-focused test suite.</p>
+        <div class="tags"><span class="tag">React</span><span class="tag">Node.js</span><span class="tag">Prisma</span><span class="tag">Razorpay</span></div><span class="more">Case study <span>→</span></span></div>
+      </a>
+      </div>
+    </section>
+    <section class="proj-group" data-cat="websites" id="websites">
+      <div class="group-title"><span class="gicon">🌐</span><div><h2>Business websites</h2><p>Fast, professional websites that bring in enquiries.</p></div><span class="gcount">2 projects</span></div>
+      <div class="grid">
+      <a class="card project" href="global-production/">
         <div class="cover"><img src="../assets/img/projects/global-production.webp" alt="Global Production and Distribution website screenshot" loading="lazy"></div>
         <div class="body"><span class="cat">Business website</span><h3>Global Production &amp; Distribution LLP</h3><p>Brand website for a jute bag and reusable tote maker, with a product catalogue and a bold, editorial design.</p>
         <div class="tags"><span class="tag">Static site</span><span class="tag">Responsive</span><span class="tag">Render</span></div><span class="more">Case study <span>→</span></span></div>
       </a>
-      <a class="card project" data-cat="business" href="motia-enterprises/">
+      <a class="card project" href="motia-enterprises/">
         <div class="cover"><img src="../assets/img/projects/motia-enterprises.webp" alt="Motia Enterprises website screenshot" loading="lazy"></div>
         <div class="body"><span class="cat">Business website</span><h3>Motia Enterprises</h3><p>Product website for a radiator auto-parts supplier, showing its range with a clear catalogue and contact page.</p>
         <div class="tags"><span class="tag">React.js</span><span class="tag">Responsive</span><span class="tag">Performance</span></div><span class="more">Case study <span>→</span></span></div>
       </a>
-      <a class="card project next-card" href="../contact/">
-        <div class="cover"><img src="../assets/img/projects/your-project.svg" alt="Illustration of a blank website waiting for your idea" loading="lazy"></div>
-        <div class="body"><span class="cat">Your idea</span><h3>Your project could be next</h3><p>Have an idea for a web app, an AI tool or a business website? Tell us about it and let's turn it into something live.</p>
-        <div class="tags"><span class="tag">Web app</span><span class="tag">AI tool</span><span class="tag">Website</span></div><span class="more">Start a project <span>→</span></span></div>
-      </a>
-    </div>
+      </div>
+    </section>
   </div></section>
 
   <section class="alt"><div class="container">

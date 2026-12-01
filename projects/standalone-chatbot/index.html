@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Standalone Chatbot — AI Shopping Assistant — Case study — HK Developers</title>
+  <meta name="description" content="A lightweight AI shopping assistant deployed per client. It searches, compares, adds to cart and tracks orders on Shopify, WooCommerce, custom shops or any website, with one script tag.">
+  <link rel="icon" href="../../favicon.ico" sizes="48x48">
+  <link rel="icon" href="../../assets/img/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+  <meta name="theme-color" content="#6A4DFF">
+  <link rel="canonical" href="https://your-domain.com/projects/standalone-chatbot/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="HK Developers">
+  <meta property="og:title" content="Standalone Chatbot — AI Shopping Assistant — Case study — HK Developers">
+  <meta property="og:description" content="A lightweight AI shopping assistant deployed per client. It searches, compares, adds to cart and tracks orders on Shopify, WooCommerce, custom shops or any website, with one script tag.">
+  <meta property="og:url" content="https://your-domain.com/projects/standalone-chatbot/">
+  <meta property="og:image" content="https://your-domain.com/assets/img/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="HK Developers: web, mobile and AI development studio">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../../assets/css/style.css">
+</head>
+<body data-root="../../">
+<main>
+  <section class="page-head"><div class="container">
+    <div class="crumbs"><a href="../../">Home</a> / <a href="../">Projects</a> / Standalone Chatbot</div>
+    <span class="eyebrow">AI &amp; chatbots · B2B product</span>
+    <h1>Standalone <span class="grad-text">Chatbot</span></h1>
+    <p class="lead">An AI shopping assistant we deploy per client, separate from their shop. It finds and compares products, adds to the cart, tracks orders and handles returns, and installs with one script tag.</p>
+    <div class="actions">
+      <a class="btn" href="https://standalone-chatbot.onrender.com" target="_blank" rel="noopener">Try the live demo ↗</a>
+      <a class="btn ghost" href="https://github.com/vikaswebdeveloper/standalone-chatbot" target="_blank" rel="noopener">View source on GitHub ↗</a>
+      <a class="btn ghost" href="../">← All projects</a>
+    </div>
+    <dl class="facts">
+      <div><dt>Type</dt><dd>AI chatbot product for online shops</dd></div>
+      <div><dt>Role</dt><dd>Design &amp; development</dd></div>
+      <div><dt>Backend</dt><dd>Node.js, Express 5, TypeScript, Zod</dd></div>
+      <div><dt>Chat widget</dt><dd>Preact, one script file</dd></div>
+      <div><dt>AI</dt><dd>Tool-calling LLM (Groq and other providers)</dd></div>
+      <div><dt>Demo store</dt><dd>Next.js 16</dd></div>
+      <div><dt>Hosting</dt><dd>Render (demo), Railway config included</dd></div>
+      <div><dt>Status</dt><dd>Live demo</dd></div>
+    </dl>
+  </div></section>
+
+  <section style="padding-top:0"><div class="container">
+    <div class="stats compact">
+      <div class="stat"><strong data-count="4">0</strong><span>Shop platforms supported</span></div>
+      <div class="stat"><strong data-count="20" data-suffix="+">0</strong><span>Tools the AI can use</span></div>
+      <div class="stat"><strong data-count="20" data-suffix=" KB">0</strong><span>Widget size, gzipped</span></div>
+      <div class="stat"><strong data-count="1">0</strong><span>Script tag to install</span></div>
+    </div>
+  </div></section>
+
+  <section><div class="container">
+    <a class="browser shot-link reveal" href="https://standalone-chatbot.onrender.com" target="_blank" rel="noopener" aria-label="Open the live demo store with the chatbot">
+      <div class="bar"><i></i><i></i><i></i><span>standalone-chatbot.onrender.com</span></div>
+      <div class="shot-wrap"><img src="../../assets/img/projects/chatbot-full.webp" alt="The chatbot open on a demo furniture store, showing product cards with Add to cart buttons" loading="lazy"><span class="visit">Try the live demo ↗</span></div>
+    </a>
+    <p class="note">The demo store runs on a free host, so the first load can take a few seconds to wake up.</p>
+  </div></section>
+
+  <section class="alt"><div class="container split">
+    <div>
+      <span class="eyebrow">Overview</span><h2>The problem &amp; the solution</h2>
+      <p class="muted" style="margin-top:1rem"><strong style="color:var(--text)">Problem.</strong> Shoppers leave when they can't find a product, can't compare two options or don't know where their order is. A chatbot that guesses, or that changes the cart by itself, does more harm than good.</p>
+      <p class="muted" style="margin-top:1rem"><strong style="color:var(--text)">Solution.</strong> A small Node server and one script tag per client. The AI reads live shop data through a fixed set of tools, shows answers as cards, and can never change anything itself: it only offers buttons, and a change runs only when the shopper clicks a button the server signed for that shopper.</p>
+      <p class="note">It is a lightweight way to add AI to a shop: no central platform to run, just one small bot deployed for each client.</p>
+    </div>
+    <div class="card"><h3>Highlights</h3><ul class="list">
+      <li>Works with Shopify, WooCommerce, a custom shop API or any website (it can read the site's own pages)</li>
+      <li>Search, recommend, compare 2–4 products, and add to cart with an option picker that never guesses</li>
+      <li>Order tracking, returns, back-in-stock emails and a "message the team" form</li>
+      <li>Help bubbles based on what the shopper is doing on the page</li>
+      <li>The AI cannot change the cart: shoppers confirm every change</li>
+      <li>Owner report with top questions, unanswered questions and chat-driven add-to-carts</li>
+      <li>Two small files: the launcher (about 20 KB) and the chat panel (about 13 KB, loaded only when needed)</li>
+    </ul></div>
+  </div></section>
+
+  <section><div class="container">
+    <div class="section-head"><span class="eyebrow">How it works</span><h2>From a question to a safe action</h2><p>Every step is checked on the server, so the AI can only do what the shopper allows.</p></div>
+    <div class="steps">
+      <div class="step" data-n="01"><div class="num">💬</div><h3>Shopper asks</h3><p>"Add the Oslo sofa in grey." The widget sends the message with a verified visitor token.</p></div>
+      <div class="step" data-n="02"><div class="num">🧠</div><h3>AI picks a tool</h3><p>It can only use tools the shop's connector supports and the visitor is allowed to use.</p></div>
+      <div class="step" data-n="03"><div class="num">🃏</div><h3>Card, not action</h3><p>The server finds the exact variant and shows a signed "Add to cart" card. Nothing has changed yet.</p></div>
+      <div class="step" data-n="04"><div class="num">✅</div><h3>Shopper confirms</h3><p>One click commits the change. The site's mini-cart refreshes right away.</p></div>
+    </div>
+  </div></section>
+
+  <section class="alt"><div class="container">
+    <div class="section-head"><span class="eyebrow">What's inside</span><h2>A product that is easy to deploy and extend</h2></div>
+    <div class="grid">
+      <div class="card hover feat"><div class="icon">🛍️</div><h3>For shoppers</h3>
+        <ul class="list"><li>Product search by plain words, price, size and colour</li><li>Recommendations and "goes well with"</li><li>Side-by-side comparison tables</li><li>Cart, orders, returns and profile for logged-in shoppers</li><li>Store policies, FAQ and shipping answers</li></ul></div>
+      <div class="card hover feat"><div class="icon">🔌</div><h3>For developers</h3>
+        <ul class="list"><li>One adapter per platform: custom, Shopify, WooCommerce, crawl</li><li>New tools are one small definition each</li><li>One block type per card, one component per block</li><li>Switch the AI provider with one setting</li><li>CONNECTING.md to hand to a client's developer</li></ul></div>
+      <div class="card hover feat"><div class="icon">📈</div><h3>For shop owners</h3>
+        <ul class="list"><li>Owner report with top and unanswered questions</li><li>Back-in-stock signups and wanted products</li><li>Messages from shoppers by email</li><li>Daily AI token budget and usage view</li><li>Delete a person's data on request</li></ul></div>
+    </div>
+  </div></section>
+
+  <section><div class="container">
+    <div class="section-head"><span class="eyebrow">Connectors</span><h2>One bot, any kind of shop</h2><p>The same chatbot runs on every platform. Only the connector setting changes.</p></div>
+    <div class="grid">
+      <div class="card hover feat compact"><div class="icon">🧩</div><h3>Custom shop</h3><p>Uses the shop's own Store API, with a signed login token for logged-in shoppers.</p></div>
+      <div class="card hover feat compact"><div class="icon">🟢</div><h3>Shopify</h3><p>Storefront and Admin APIs, a browser cart, and two theme files to install.</p></div>
+      <div class="card hover feat compact"><div class="icon">🔷</div><h3>WooCommerce</h3><p>REST API plus a small WordPress plugin that vouches for the logged-in customer.</p></div>
+      <div class="card hover feat compact"><div class="icon">🌐</div><h3>Any other website</h3><p>The crawler reads the sitemap and product data from the pages, so even shops with no API work.</p></div>
+    </div>
+  </div></section>
+
+  <section class="alt"><div class="container">
+    <div class="section-head"><span class="eyebrow">Security &amp; quality</span><h2>Built so the AI stays in its lane</h2></div>
+    <div class="grid">
+      <div class="card hover feat"><div class="icon">🔐</div><h3>Safe by design</h3>
+        <ul class="list"><li>The AI never changes anything itself</li><li>Changes need a button signed for that shopper and cart</li><li>Private tools are only offered to logged-in shoppers</li><li>Allowed websites and rate limits on every request</li></ul></div>
+      <div class="card hover feat"><div class="icon">🧪</div><h3>Tested</h3>
+        <ul class="list"><li>Tests for tools, security and the full chat flow</li><li>Every connector tested against a fake platform</li><li>The crawler tested against a fake website</li><li>An answer-quality check that runs real questions</li></ul></div>
+      <div class="card hover feat"><div class="icon">⚡</div><h3>Fast to load</h3>
+        <ul class="list"><li>A tiny launcher on every page</li><li>The chat panel loads only when needed</li><li>Replies stream as they are written</li><li>Simple questions skip the AI</li></ul></div>
+    </div>
+  </div></section>
+
+  <section><div class="container">
+    <div class="section-head"><span class="eyebrow">Screens</span><h2>A look around</h2></div>
+    <div class="grid two">
+      <a class="browser shot-link reveal" href="https://standalone-chatbot.onrender.com" target="_blank" rel="noopener" style="display:block" aria-label="Open the demo store"><div class="bar"><i></i><i></i><i></i><span>Demo store</span></div><div class="shot-wrap"><img src="../../assets/img/projects/chatbot-store.webp" alt="The Driftwood Home demo store with the assistant suggestions" loading="lazy"><span class="visit">Open ↗</span></div></a>
+      <a class="browser shot-link reveal" href="https://standalone-chatbot.onrender.com/connect" target="_blank" rel="noopener" style="display:block" aria-label="Open the connect page"><div class="bar"><i></i><i></i><i></i><span>/connect</span></div><div class="shot-wrap"><img src="../../assets/img/projects/chatbot-connect.webp" alt="The page explaining how a shop owner adds the assistant to their shop" loading="lazy"><span class="visit">Open ↗</span></div></a>
+    </div>
+  </div></section>
+
+  <section class="alt"><div class="container">
+    <div class="section-head"><span class="eyebrow">Tech stack</span><h2>What it's built with</h2></div>
+    <div class="tags" style="margin:0"><span class="tag">TypeScript</span><span class="tag">Node.js</span><span class="tag">Express 5</span><span class="tag">Zod</span><span class="tag">Preact</span><span class="tag">Next.js 16</span><span class="tag">LLM tool calling</span><span class="tag">Groq</span><span class="tag">Shopify API</span><span class="tag">WooCommerce API</span><span class="tag">PostgreSQL</span><span class="tag">Render</span><span class="tag">Railway</span></div>
+  </div></section>
+
+  <section><div class="container"><div class="cta reveal"><h2>Want an AI assistant on your shop?</h2><p>We build and deploy chatbots that work with your platform and your data, safely.</p><a class="btn" href="../../contact/">Discuss your project →</a></div></div></section>
+</main>
+<script src="../../assets/js/main.js"></script>
+</body>
+</html>

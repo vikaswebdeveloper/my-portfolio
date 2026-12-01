@@ -33,15 +33,10 @@ const TEAM = [
 
 // Links are clean folder URLs ("about/" = about/index.html); "" means Home.
 const PROJECTS = [
-  ["Slotly Appointments", "projects/slotly/"],
-  ["Business Manager", "projects/business-manager/"],
-  ["Shop E-commerce", "projects/e-commerce/"],
-  ["GoRide", "projects/goride/"],
-  ["RAG Q&A", "projects/rag-qa/"],
-  ["LearnHub", "projects/learnhub/"],
-  ["Mental Health Signal", "projects/mental-health-signal/"],
-  ["Global Production & Distribution", "projects/global-production/"],
-  ["Motia Enterprises", "projects/motia-enterprises/"],
+  ["AI & chatbots", "projects/?type=ai"],
+  ["Booking & scheduling", "projects/?type=booking"],
+  ["Business software & commerce", "projects/?type=software"],
+  ["Business websites", "projects/?type=websites"],
 ];
 const EXPLORE = [
   ["Home", ""], ["About", "about/"], ["Services", "services/"],
@@ -150,7 +145,7 @@ document.body.insertAdjacentHTML("beforeend", `
       <div class="badge" style="margin:0"><i></i> Available for new projects</div>
     </div>
     <div><h4>Explore</h4><ul>${EXPLORE.map(([t, h]) => `<li>${link(h, t)}</li>`).join("")}</ul></div>
-    <div><h4>Projects</h4><ul>${PROJECTS.map(([t, h]) => `<li>${link(h, t)}</li>`).join("")}<li>${link("projects/", "All projects →")}</li></ul></div>
+    <div><h4>Projects</h4><ul>${PROJECTS.map(([t, h]) => `<li>${link(h, t)}</li>`).join("")}<li>${link("projects/", "All 10 projects →")}</li></ul></div>
     <div><h4>Legal</h4><ul>${LEGAL.map(([t, h]) => `<li>${link(h, t)}</li>`).join("")}</ul></div>
     <div><h4>Connect</h4><ul>
       <li><a href="mailto:${SITE.email}">Email</a></li>
@@ -326,18 +321,20 @@ document.querySelectorAll("[data-count]").forEach((el) => {
   obs.observe(el);
 });
 
-/* ---------- Project filter ---------- */
+/* ---------- Project filter (groups by solution) ---------- */
 document.querySelectorAll(".chip[data-filter]").forEach((chip) =>
   chip.addEventListener("click", () => {
     document.querySelectorAll(".chip").forEach((c) => c.classList.toggle("on", c === chip));
-    document.querySelectorAll(".project[data-cat]").forEach((p) =>
-      p.classList.toggle("hide", chip.dataset.filter !== "all" && p.dataset.cat !== chip.dataset.filter)
+    document.querySelectorAll(".proj-group").forEach((g) =>
+      g.classList.toggle("hide", chip.dataset.filter !== "all" && g.dataset.cat !== chip.dataset.filter)
     );
   })
 );
 
-/* Open the projects list pre-filtered, e.g. projects/?type=ai */
-const wanted = new URLSearchParams(location.search).get("type");
+/* Open the projects list pre-filtered, e.g. projects/?type=ai (older names still work) */
+const typeAlias = { business: "websites", fullstack: "software" };
+const typeParam = new URLSearchParams(location.search).get("type");
+const wanted = typeAlias[typeParam] || typeParam;
 if (wanted) document.querySelector(`.chip[data-filter="${CSS.escape(wanted)}"]`)?.click();
 
 /* ---------- Themed dropdowns (native <select> stays hidden and keeps the value) ---------- */
