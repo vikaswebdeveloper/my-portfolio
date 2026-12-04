@@ -33,8 +33,8 @@ const TEAM = [
 
 // Links are clean folder URLs ("about/" = about/index.html); "" means Home.
 const PROJECTS = [
-  ["AI & chatbots", "projects/?type=ai"],
-  ["Booking & scheduling", "projects/?type=booking"],
+  ["AI & automation", "projects/?type=ai"],
+  ["Booking & ticketing", "projects/?type=booking"],
   ["Business software & commerce", "projects/?type=software"],
   ["Business websites", "projects/?type=websites"],
 ];
@@ -145,7 +145,7 @@ document.body.insertAdjacentHTML("beforeend", `
       <div class="badge" style="margin:0"><i></i> Available for new projects</div>
     </div>
     <div><h4>Explore</h4><ul>${EXPLORE.map(([t, h]) => `<li>${link(h, t)}</li>`).join("")}</ul></div>
-    <div><h4>Projects</h4><ul>${PROJECTS.map(([t, h]) => `<li>${link(h, t)}</li>`).join("")}<li>${link("projects/", "All 11 projects →")}</li></ul></div>
+    <div><h4>Projects</h4><ul>${PROJECTS.map(([t, h]) => `<li>${link(h, t)}</li>`).join("")}<li>${link("projects/", "All 13 projects →")}</li></ul></div>
     <div><h4>Legal</h4><ul>${LEGAL.map(([t, h]) => `<li>${link(h, t)}</li>`).join("")}</ul></div>
     <div><h4>Connect</h4><ul>
       <li><a href="mailto:${SITE.email}">Email</a></li>

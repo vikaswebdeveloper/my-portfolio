@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+  <title>Tixora - Event Ticketing With QR Check-in - HK Developers</title>
+  <meta name="description" content="Tixora: an event ticketing SaaS with QR tickets, offline scanner check-in, Razorpay Route payment splits, a client portal, coupons, waitlists and reports.">
+  <link rel="icon" href="../../favicon.ico" sizes="48x48">
+  <link rel="icon" href="../../assets/img/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+  <meta name="theme-color" content="#6A4DFF">
+  <link rel="canonical" href="https://hkdevelopers.fancyresults.in/projects/tixora/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="HK Developers">
+  <meta property="og:title" content="Tixora - Event Ticketing With QR Check-in - HK Developers">
+  <meta property="og:description" content="Tixora: an event ticketing SaaS with QR tickets, offline scanner check-in, Razorpay Route payment splits, a client portal, coupons, waitlists and reports.">
+  <meta property="og:url" content="https://hkdevelopers.fancyresults.in/projects/tixora/">
+  <meta property="og:image" content="https://hkdevelopers.fancyresults.in/assets/img/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="HK Developers: web, mobile and AI development studio">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://hkdevelopers.fancyresults.in/"},{"@type":"ListItem","position":2,"name":"Projects","item":"https://hkdevelopers.fancyresults.in/projects/"},{"@type":"ListItem","position":3,"name":"Tixora","item":"https://hkdevelopers.fancyresults.in/projects/tixora/"}]}</script>
+  <link rel="stylesheet" href="../../assets/css/style.css">
+</head>
+<body data-root="../../">
+<main>
+  <section class="page-head"><div class="container">
+    <div class="crumbs"><a href="../../">Home</a> / <a href="../">Projects</a> / Tixora</div>
+    <span class="eyebrow">Booking &amp; ticketing · B2B SaaS</span>
+    <h1>Tixora <span class="grad-text">Ticketing</span></h1>
+    <p class="lead">A done-for-you event ticketing platform. Organisers send their event details, a public event page goes live, customers book and receive QR tickets, and staff scan guests in at the door, even offline.</p>
+    <div class="actions">
+      <a class="btn" href="https://ticket-booker-five.vercel.app" target="_blank" rel="noopener">Visit live site ↗</a>
+      <a class="btn ghost" href="https://github.com/vikaswebdeveloper/ticket-booker" target="_blank" rel="noopener">View source on GitHub ↗</a>
+      <a class="btn ghost" href="../">← All projects</a>
+    </div>
+    <dl class="facts">
+      <div><dt>Type</dt><dd>Event ticketing SaaS with QR check-in</dd></div>
+      <div><dt>Role</dt><dd>Design &amp; development</dd></div>
+      <div><dt>Frontend</dt><dd>Next.js 16, React 19, Tailwind CSS 4</dd></div>
+      <div><dt>Backend</dt><dd>Next.js server actions and routes, TypeScript</dd></div>
+      <div><dt>Data</dt><dd>PostgreSQL (Neon) with Prisma</dd></div>
+      <div><dt>Payments</dt><dd>Razorpay Route (automatic split payouts)</dd></div>
+      <div><dt>Scanner</dt><dd>Installable phone app that works offline</dd></div>
+      <div><dt>Hosting</dt><dd>Vercel</dd></div>
+    </dl>
+  </div></section>
+
+  <section style="padding-top:0"><div class="container">
+    <div class="stats compact">
+      <div class="stat"><strong data-count="15">0</strong><span>Database models</span></div>
+      <div class="stat"><strong data-count="8">0</strong><span>End-to-end test files</span></div>
+      <div class="stat"><strong data-count="3">0</strong><span>User roles: owner, client and scanner staff</span></div>
+      <div class="stat"><strong data-count="24" data-suffix=" h">0</strong><span>Before each event, a reminder email goes out</span></div>
+    </div>
+  </div></section>
+
+  <section><div class="container">
+    <a class="browser shot-link reveal" href="https://ticket-booker-five.vercel.app/business" target="_blank" rel="noopener" aria-label="Open the Tixora for Business page">
+      <div class="bar"><i></i><i></i><i></i><span>ticket-booker-five.vercel.app/business</span></div>
+      <div class="shot-wrap"><img src="../../assets/img/projects/tixora-full.webp" alt="Tixora for Business home page with a QR ticket and check-in preview" loading="lazy"><span class="visit">Visit live site ↗</span></div>
+    </a>
+    <p class="note">Screenshot of the organiser site. The live site shows demo events with sample data.</p>
+  </div></section>
+
+  <section class="alt"><div class="container split">
+    <div>
+      <span class="eyebrow">Overview</span><h2>The problem &amp; the solution</h2>
+      <p class="muted" style="margin-top:1rem"><strong style="color:var(--text)">Problem.</strong> Organisers of comedy nights, workshops, concerts and meetups need to sell tickets, share the money with a venue or promoter, and check guests in quickly. Spreadsheets and payment links don't handle refunds, duplicate tickets, late entry or gates with no signal.</p>
+      <p class="muted" style="margin-top:1rem"><strong style="color:var(--text)">Solution.</strong> Tixora covers the whole event: a public page with live seat availability, booking with coupons, QR tickets by email, a phone scanner that works offline, and a portal where each client sees their own sales and payouts. Razorpay Route splits every ticket payment between the client and the platform commission automatically.</p>
+      <p class="note">Tixora is run as a service: the owner fills in each event from the organiser's details, so clients never have to learn an admin tool.</p>
+    </div>
+    <div class="card"><h3>Highlights</h3><ul class="list">
+      <li>Public event pages with live seat availability, countdown and share previews</li>
+      <li>Mixed ticket types, coupons, sale windows and a waitlist</li>
+      <li>QR tickets by email, plus a printable ticket page and receipt</li>
+      <li>Phone scanner that works offline and syncs when the network returns</li>
+      <li>Razorpay Route payments that split money with each client</li>
+      <li>Client portal for live sales, check-ins, payouts and attendees</li>
+      <li>Refunds, whole-event cancellation and complimentary passes</li>
+      <li>Reports, CSV exports, an activity log and error alerts</li>
+    </ul></div>
+  </div></section>
+
+  <section><div class="container">
+    <div class="section-head"><span class="eyebrow">How it works</span><h2>From event details to guests through the gate</h2></div>
+    <div class="steps">
+      <div class="step" data-n="01"><div class="num">📝</div><h3>Send the details</h3><p>The organiser shares the event, prices and photos. The owner fills in the event template.</p></div>
+      <div class="step" data-n="02"><div class="num">🌐</div><h3>Page goes live</h3><p>A branded event page opens with live availability and a share image.</p></div>
+      <div class="step" data-n="03"><div class="num">🎟️</div><h3>Customers book</h3><p>Tickets are paid for and emailed with QR codes. Money is split automatically.</p></div>
+      <div class="step" data-n="04"><div class="num">📲</div><h3>Scan at the door</h3><p>Staff scan QR codes with a phone, online or offline, and each ticket works once.</p></div>
+    </div>
+  </div></section>
+
+  <section class="alt"><div class="container">
+    <div class="section-head"><span class="eyebrow">What's inside</span><h2>Built for customers, organisers and the door</h2></div>
+    <div class="grid two">
+      <div class="card hover feat"><div class="icon">🙋</div><h3>Customers</h3>
+        <ul class="list"><li>City picker, events by type and pages for each city</li><li>Filters by date, category and price</li><li>Mix ticket types and apply a coupon</li><li>Join the waitlist when a ticket type sells out</li><li>Manage a booking with a booking ID, email and phone</li></ul></div>
+      <div class="card hover feat"><div class="icon">👑</div><h3>Owner admin</h3>
+        <ul class="list"><li>Event template with banner, gallery and line-up photos</li><li>Coupons, sale windows and tracked share links</li><li>Clients with payout settings and commission</li><li>Message attendees and issue complimentary passes</li><li>Reports for orders, refunds and payouts</li></ul></div>
+      <div class="card hover feat"><div class="icon">🤝</div><h3>Client portal</h3>
+        <ul class="list"><li>Read-only live sales and check-ins</li><li>Payout breakdown for their own events</li><li>Attendee list with CSV export</li><li>Request a change, which lands in the owner's inbox</li></ul></div>
+      <div class="card hover feat"><div class="icon">🚪</div><h3>At the door</h3>
+        <ul class="list"><li>Camera QR scanner for staff accounts</li><li>Ticket list stored on the device, with codes hashed</li><li>Offline scans queue up and sync later</li><li>Installs on the phone's home screen</li></ul></div>
+    </div>
+  </div></section>
+
+  <section><div class="container">
+    <div class="section-head"><span class="eyebrow">Security &amp; quality</span><h2>Money, tickets and data handled carefully</h2></div>
+    <div class="grid">
+      <div class="card hover feat"><div class="icon">💳</div><h3>Payments</h3>
+        <ul class="list"><li>Razorpay Route with signed webhooks</li><li>Refunds that also reverse the client's transfer</li><li>Whole-event cancellation refunds every buyer</li><li>Production refuses paid bookings without live keys</li></ul></div>
+      <div class="card hover feat"><div class="icon">🔐</div><h3>Accounts &amp; data</h3>
+        <ul class="list"><li>Secure, same-site cookies and HSTS in production</li><li>Hashed owner password and login attempt tracking</li><li>Uploads re-encoded to WebP with metadata removed</li><li>Rate limits on public actions</li></ul></div>
+      <div class="card hover feat"><div class="icon">🧪</div><h3>Tested</h3>
+        <ul class="list"><li>Playwright tests for booking, cancellations and refunds</li><li>Scanner tested online and offline</li><li>Portal, owner dashboard and live updates covered</li><li>Layouts checked at four screen widths</li></ul></div>
+    </div>
+  </div></section>
+
+  <section class="alt"><div class="container">
+    <div class="section-head"><span class="eyebrow">Screens</span><h2>A look around</h2></div>
+    <div class="grid two">
+      <a class="browser shot-link reveal" href="https://ticket-booker-five.vercel.app" target="_blank" rel="noopener" style="display:block" aria-label="Open the customer site"><div class="bar"><i></i><i></i><i></i><span>Customer site</span></div><div class="shot-wrap"><img src="../../assets/img/projects/tixora-home.webp" alt="Tixora customer home page showing events near Mumbai" loading="lazy"><span class="visit">Open ↗</span></div></a>
+      <a class="browser shot-link reveal" href="https://ticket-booker-five.vercel.app/e/laugh-out-loud-standup-saturday" target="_blank" rel="noopener" style="display:block" aria-label="Open an event page"><div class="bar"><i></i><i></i><i></i><span>/e/laugh-out-loud-standup-saturday</span></div><div class="shot-wrap"><img src="../../assets/img/projects/tixora-event.webp" alt="Tixora event page with a countdown and a ticket booking panel" loading="lazy"><span class="visit">Open ↗</span></div></a>
+    </div>
+  </div></section>
+
+  <section><div class="container">
+    <div class="section-head"><span class="eyebrow">Tech stack</span><h2>What it's built with</h2></div>
+    <div class="tags" style="margin:0"><span class="tag">Next.js 16</span><span class="tag">React 19</span><span class="tag">TypeScript</span><span class="tag">Tailwind CSS 4</span><span class="tag">Prisma</span><span class="tag">PostgreSQL</span><span class="tag">Neon</span><span class="tag">Razorpay Route</span><span class="tag">Server-Sent Events</span><span class="tag">QR codes</span><span class="tag">Sharp</span><span class="tag">Nodemailer</span><span class="tag">Playwright</span><span class="tag">Vercel</span></div>
+  </div></section>
+
+  <section class="alt"><div class="container"><div class="cta reveal"><h2>Need a ticketing or booking platform?</h2><p>We build booking systems with payments, QR check-in and client portals.</p><a class="btn" href="../../contact/">Discuss your project →</a></div></div></section>
+</main>
+<script src="../../assets/js/main.js"></script>
+</body>
+</html>

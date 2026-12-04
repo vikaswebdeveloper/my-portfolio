@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+  <title>Nursing - AI Site Monitoring and Auto-Fix - HK Developers</title>
+  <meta name="description" content="Nursing: an AI agent system that watches live sites, finds the cause when one breaks, writes and tests a fix, opens a pull request and emails the owner.">
+  <link rel="icon" href="../../favicon.ico" sizes="48x48">
+  <link rel="icon" href="../../assets/img/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+  <meta name="theme-color" content="#6A4DFF">
+  <link rel="canonical" href="https://hkdevelopers.fancyresults.in/projects/nursing/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="HK Developers">
+  <meta property="og:title" content="Nursing - AI Site Monitoring and Auto-Fix - HK Developers">
+  <meta property="og:description" content="Nursing: an AI agent system that watches live sites, finds the cause when one breaks, writes and tests a fix, opens a pull request and emails the owner.">
+  <meta property="og:url" content="https://hkdevelopers.fancyresults.in/projects/nursing/">
+  <meta property="og:image" content="https://hkdevelopers.fancyresults.in/assets/img/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="HK Developers: web, mobile and AI development studio">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://hkdevelopers.fancyresults.in/"},{"@type":"ListItem","position":2,"name":"Projects","item":"https://hkdevelopers.fancyresults.in/projects/"},{"@type":"ListItem","position":3,"name":"Nursing","item":"https://hkdevelopers.fancyresults.in/projects/nursing/"}]}</script>
+  <link rel="stylesheet" href="../../assets/css/style.css">
+</head>
+<body data-root="../../">
+<main>
+  <section class="page-head"><div class="container">
+    <div class="crumbs"><a href="../../">Home</a> / <a href="../">Projects</a> / Nursing</div>
+    <span class="eyebrow">AI &amp; automation · Developer tool</span>
+    <h1><span class="grad-text">Nursing</span> AI Monitor</h1>
+    <p class="lead">AI agents that watch your live sites around the clock. When one breaks, Nursing finds the cause, writes and tests a fix, ships it through your own GitHub and emails you the whole story.</p>
+    <div class="actions">
+      <a class="btn" href="https://nursing-40fa.onrender.com" target="_blank" rel="noopener">Visit live site ↗</a>
+      <a class="btn ghost" href="https://github.com/vikaswebdeveloper/nursing" target="_blank" rel="noopener">View source on GitHub ↗</a>
+      <a class="btn ghost" href="../">← All projects</a>
+    </div>
+    <dl class="facts">
+      <div><dt>Type</dt><dd>AI site-monitoring and auto-fix platform</dd></div>
+      <div><dt>Role</dt><dd>Design &amp; development</dd></div>
+      <div><dt>Backend</dt><dd>Python 3.12, FastAPI, SQLAlchemy, Alembic</dd></div>
+      <div><dt>Frontend</dt><dd>React 19, Vite, Tailwind CSS 4</dd></div>
+      <div><dt>Data</dt><dd>PostgreSQL (Neon)</dd></div>
+      <div><dt>AI</dt><dd>Groq and Claude, with a demo mode</dd></div>
+      <div><dt>Hosting</dt><dd>Render (always-on web service)</dd></div>
+      <div><dt>Status</dt><dd>Live</dd></div>
+    </dl>
+  </div></section>
+
+  <section style="padding-top:0"><div class="container">
+    <div class="stats compact">
+      <div class="stat"><strong data-count="6">0</strong><span>AI agent roles</span></div>
+      <div class="stat"><strong data-count="2">0</strong><span>AI providers: Groq and Claude</span></div>
+      <div class="stat"><strong data-count="3">0</strong><span>Plans: Solo, Team and Business</span></div>
+      <div class="stat"><strong data-count="1" data-suffix=" min">0</strong><span>Check interval on the Team plan</span></div>
+    </div>
+  </div></section>
+
+  <section><div class="container">
+    <a class="browser shot-link reveal" href="https://nursing-40fa.onrender.com" target="_blank" rel="noopener" aria-label="Open the Nursing live site">
+      <div class="bar"><i></i><i></i><i></i><span>nursing-40fa.onrender.com</span></div>
+      <div class="shot-wrap"><img src="../../assets/img/projects/nursing-full.webp" alt="Nursing home page with a live monitor showing healthy, healing and recovered sites" loading="lazy"><span class="visit">Visit live site ↗</span></div>
+    </a>
+    <p class="note">Screenshot of the public site. The dashboard is behind a login, and accounts are created by an administrator.</p>
+  </div></section>
+
+  <section class="alt"><div class="container split">
+    <div>
+      <span class="eyebrow">Overview</span><h2>The problem &amp; the solution</h2>
+      <p class="muted" style="margin-top:1rem"><strong style="color:var(--text)">Problem.</strong> When a site goes down at night, someone has to notice, read the logs, find the bug, fix it and redeploy. Small teams have no on-call rotation, so outages last for hours and every fix interrupts real work.</p>
+      <p class="muted" style="margin-top:1rem"><strong style="color:var(--text)">Solution.</strong> Nursing health-checks each site on an interval. After two failed checks, or an error reported by the app, it opens an incident. AI agents read the logs and the surrounding code to find the real cause, write the smallest fix, prove it in a sandbox against the tests and ship it through the owner's own GitHub. The owner gets an email at every step.</p>
+      <p class="note">The agents have guardrails: fixes open as pull requests for approval, and auto-merge is an opt-in setting per site.</p>
+    </div>
+    <div class="card"><h3>Highlights</h3><ul class="list">
+      <li>Interval health checks around the clock, with an incident timeline</li>
+      <li>Incidents opened after two failed checks or an error reported by your app</li>
+      <li>Agents read logs and the code around the failure to find the real cause</li>
+      <li>Fixes proven in a sandbox against your tests before anything ships</li>
+      <li>Pull requests written in plain English, with auto-merge as an opt-in</li>
+      <li>Email alerts at every step of an incident</li>
+      <li>Repository scans for bugs and security issues, with false positives filtered out</li>
+      <li>A demo mode that works without an AI key</li>
+    </ul></div>
+  </div></section>
+
+  <section><div class="container">
+    <div class="section-head"><span class="eyebrow">How it works</span><h2>From outage to all-clear, on its own</h2><p>Six stages, shown here as four steps. The flow is plain code that coordinates the AI, so every stage is predictable.</p></div>
+    <div class="steps">
+      <div class="step" data-n="01"><div class="num">👀</div><h3>Watch &amp; detect</h3><p>Every site is health-checked on an interval. Two failures in a row, or a reported error, open an incident.</p></div>
+      <div class="step" data-n="02"><div class="num">🔎</div><h3>Diagnose</h3><p>Agents read the logs and the surrounding code to find what actually broke, in plain language.</p></div>
+      <div class="step" data-n="03"><div class="num">🛠️</div><h3>Fix &amp; test</h3><p>A small patch is written and proven in a sandbox, with a regression test added.</p></div>
+      <div class="step" data-n="04"><div class="num">🚀</div><h3>Deploy &amp; notify</h3><p>The fix goes through your own GitHub, the host redeploys and you get the all-clear by email.</p></div>
+    </div>
+  </div></section>
+
+  <section class="alt"><div class="container">
+    <div class="section-head"><span class="eyebrow">What's inside</span><h2>A team of agents with clear jobs</h2></div>
+    <div class="grid">
+      <div class="card hover feat"><div class="icon">🤖</div><h3>The agent team</h3>
+        <ul class="list"><li>Bug Hunter and Security Auditor look for problems</li><li>Verifier rejects false positives and corrects severity</li><li>Fixer writes the smallest correct change</li><li>Tester adds one regression test per stage</li><li>PR Writer explains the fix in plain English</li></ul></div>
+      <div class="card hover feat"><div class="icon">📊</div><h3>For site owners</h3>
+        <ul class="list"><li>Dashboard with live status for every watched site</li><li>Scans, findings and reviews with severity ratings</li><li>Maintenance and activity pages</li><li>Usage tracking and GitHub connection settings</li><li>Reports to share with the team</li></ul></div>
+      <div class="card hover feat"><div class="icon">⚙️</div><h3>Under the hood</h3>
+        <ul class="list"><li>The orchestrator is plain code, not an AI</li><li>Security scanners run first and give the AI leads</li><li>Groq free tier with a model chain, or Claude</li><li>Demo mode with clearly labelled sample findings</li></ul></div>
+    </div>
+  </div></section>
+
+  <section><div class="container">
+    <div class="section-head"><span class="eyebrow">Security &amp; quality</span><h2>Agents on a leash</h2></div>
+    <div class="grid">
+      <div class="card hover feat"><div class="icon">🔐</div><h3>Limited by design</h3>
+        <ul class="list"><li>Hunters only have read-only tools</li><li>The fixer edits in memory, so files on disk never change</li><li>The tester may only touch test files</li><li>Fixes are proven in a sandbox before they ship</li></ul></div>
+      <div class="card hover feat"><div class="icon">🛡️</div><h3>Accounts &amp; control</h3>
+        <ul class="list"><li>Accounts are created by an administrator</li><li>Passwords hashed with bcrypt, sessions signed with JWT</li><li>Auto-merge is opt-in, per site</li><li>An activity log records what the agents did</li></ul></div>
+      <div class="card hover feat"><div class="icon">🧪</div><h3>Tested &amp; deployable</h3>
+        <ul class="list"><li>Backend tests with pytest on a separate test database</li><li>Database changes through Alembic migrations</li><li>One web service serves the API and the website</li><li>A health-check endpoint for the host</li></ul></div>
+    </div>
+  </div></section>
+
+  <section class="alt"><div class="container">
+    <div class="section-head"><span class="eyebrow">Screens</span><h2>A look around</h2></div>
+    <div class="grid two">
+      <a class="browser shot-link reveal" href="https://nursing-40fa.onrender.com" target="_blank" rel="noopener" style="display:block" aria-label="Open the how it works section"><div class="bar"><i></i><i></i><i></i><span>How it works</span></div><div class="shot-wrap"><img src="../../assets/img/projects/nursing-flow.webp" alt="Nursing how it works section stepping through watch, detect, diagnose, fix, deploy and notify" loading="lazy"><span class="visit">Open ↗</span></div></a>
+      <a class="browser shot-link reveal" href="https://nursing-40fa.onrender.com/pricing" target="_blank" rel="noopener" style="display:block" aria-label="Open the pricing page"><div class="bar"><i></i><i></i><i></i><span>/pricing</span></div><div class="shot-wrap"><img src="../../assets/img/projects/nursing-pricing.webp" alt="Nursing pricing page with Solo, Team and Business plans" loading="lazy"><span class="visit">Open ↗</span></div></a>
+    </div>
+  </div></section>
+
+  <section><div class="container">
+    <div class="section-head"><span class="eyebrow">Tech stack</span><h2>What it's built with</h2></div>
+    <div class="tags" style="margin:0"><span class="tag">Python 3.12</span><span class="tag">FastAPI</span><span class="tag">SQLAlchemy</span><span class="tag">Alembic</span><span class="tag">PostgreSQL</span><span class="tag">Neon</span><span class="tag">Groq</span><span class="tag">Claude</span><span class="tag">React 19</span><span class="tag">Vite</span><span class="tag">Tailwind CSS 4</span><span class="tag">TypeScript</span><span class="tag">pytest</span><span class="tag">Render</span></div>
+  </div></section>
+
+  <section class="alt"><div class="container"><div class="cta reveal"><h2>Want AI agents working for your product?</h2><p>We build agent systems with clear limits: they read, propose and test, and you stay in control.</p><a class="btn" href="../../contact/">Discuss your project →</a></div></div></section>
+</main>
+<script src="../../assets/js/main.js"></script>
+</body>
+</html>
