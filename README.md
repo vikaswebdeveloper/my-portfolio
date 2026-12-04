@@ -23,7 +23,7 @@ portfolio/
 - **Team members:** the `TEAM` list at the top of `assets/js/main.js` (one object per person: name, role, photo, bio, skills, links). The Home and About pages update automatically.
 - **Name, email, links, brand:** the `SITE` block at the top of `assets/js/main.js` (header, footer and contact details update everywhere).
 - **Menus and footer links:** the `NAV`, `EXPLORE`, `PROJECTS`, `LEGAL` lists in the same file.
-- **Domain:** before going live, find-and-replace `https://your-domain.com` with your real address (used in `sitemap.xml`, `robots.txt`, canonical links and the link-preview tags of every page).
+- **Domain:** before going live, find-and-replace `https://hkdevelopers.fancyresults.in` with your real address (used in `sitemap.xml`, `robots.txt`, canonical links and the link-preview tags of every page).
 - **Link previews:** every page has Open Graph / Twitter tags; the preview image is `assets/img/og-image.png` (1200x630).
 - **WhatsApp button:** uses `SITE.phone` (and opens a prefilled chat). It hides while the footer is on screen.
 - **Analytics:** set `SITE.plausibleDomain` (after adding the site at plausible.io). Cookieless, honours Do Not Track, and records two events: "Contact form sent" and "WhatsApp click". Leave empty to keep analytics off.
@@ -47,3 +47,12 @@ Drag the folder into Netlify, Vercel or Cloudflare Pages, or push to GitHub and 
 - Contact form opens the visitor's email app (no backend needed). Swap in Formspree/Netlify Forms if you want server-side submissions.
 - Legal pages are general templates, not legal advice. Have them reviewed before relying on them.
 - Pricing, reviews and experience dates are placeholders to replace with your real details.
+
+## Security
+
+- **Headers (Vercel):** `vercel.json` sends a strict Content-Security-Policy (scripts only from this site and plausible.io, no inline scripts, no framing), HSTS, `nosniff`, `X-Frame-Options: DENY`, a strict Referrer-Policy, a locked-down Permissions-Policy and COOP. If you add a new third-party script or service, add its address to the matching CSP directive in `vercel.json`, or the browser will block it.
+- **Old address:** `vercel.json` also redirects `kodeva-topaz.vercel.app` to `https://hkdevelopers.fancyresults.in` (308).
+- **Code:** no inline scripts or event handlers, no `eval`, every `innerHTML` is fed only by fixed site config (`SITE`, `TEAM`), the one URL parameter is escaped, and all external links use `rel="noopener"`.
+- **Secrets:** none in the code or git history. The Web3Forms access key is public by design: in the Web3Forms dashboard, restrict it to this domain so nobody else can use it.
+- **Reporting:** `/.well-known/security.txt` says where to send a security report.
+- **Static site:** no server, no database and no npm dependencies on the live site, so there is nothing to patch.
