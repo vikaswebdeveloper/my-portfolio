@@ -56,3 +56,12 @@ Drag the folder into Netlify, Vercel or Cloudflare Pages, or push to GitHub and 
 - **Secrets:** none in the code or git history. The Web3Forms access key is public by design: in the Web3Forms dashboard, restrict it to this domain so nobody else can use it.
 - **Reporting:** `/.well-known/security.txt` says where to send a security report.
 - **Static site:** no server, no database and no npm dependencies on the live site, so there is nothing to patch.
+
+## Error monitoring (Nursing)
+
+Browser errors on the live site are reported to the Nursing monitoring service:
+- **Browser:** a small reporter at the end of `assets/js/main.js` listens for script errors, unhandled promise rejections, files of ours that fail to load and blocked-by-policy events. It runs only on the live site, sends at most 3 different reports per page view, and ignores browser extensions and other sites' scripts.
+- **Function:** `api/log.js` (Vercel) receives the report at `/api/log` and forwards it to Nursing with the ingest token. It accepts only our own pages, caps sizes, drops duplicates and floods, fixes the level to `error` and forwards only `message`, `stack` and `url`.
+- **Setup:** in Vercel (Settings, Environment Variables, Production) add `NURSING_URL` (for example `https://nursing-40fa.onrender.com`), `NURSING_SITE_ID` and `NURSING_TOKEN` (the ingest token from the site's card in Nursing), then redeploy. Never put the token in the page code. Without these variables the function does nothing.
+- **Domain:** the allowed host is set in `ALLOWED_HOSTS` at the top of `api/log.js`. Change it if the domain changes.
+- **Keep auto-merge off** for this site. Log text comes from visitors' browsers, so treat any fix Nursing proposes as a pull request to review.

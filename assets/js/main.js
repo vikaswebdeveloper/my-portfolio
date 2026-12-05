@@ -93,6 +93,41 @@ const menuHTML = ({ label, groups }) => `
         </div>
       </div>`;
 
+/* ---------- Error reports to the monitoring service (Nursing), through our own /api/log function ----------
+   Runs on the live site only, sends at most 3 distinct reports per page view, and ignores errors that are not ours
+   (browser extensions, "Script error." from other sites). Only the error text, file and page path are sent. */
+(() => {
+  if (!/^https?:$/.test(location.protocol) || /^(localhost|127\.|\[::1\])/.test(location.hostname)) return;
+  const sent = new Set();
+  const report = (kind, message, stack) => {
+    message = String(message || "").trim();
+    if (!message || sent.size >= 3 || sent.has(message)) return;
+    sent.add(message);
+    try {
+      navigator.sendBeacon("/api/log", new Blob([JSON.stringify({ kind, message: message.slice(0, 500), stack: String(stack || "").slice(0, 1500), url: location.pathname })], { type: "application/json" }));
+    } catch (e) { /* reporting must never break the page */ }
+  };
+  const path = (u) => { try { return new URL(u, location.href).pathname; } catch (e) { return String(u || ""); } };
+  addEventListener("error", (e) => {
+    if (e.target && e.target !== window) { // an image, script or stylesheet of ours failed to load
+      const src = e.target.src || e.target.href || "";
+      if (src.startsWith(location.origin)) report("resource", "Failed to load " + path(src));
+      return;
+    }
+    if (!e.message || e.message === "Script error." || (e.filename && !e.filename.startsWith(location.origin))) return;
+    report("error", e.message, `${path(e.filename)}:${e.lineno}:${e.colno}
+${(e.error && e.error.stack) || ""}`);
+  }, true);
+  addEventListener("unhandledrejection", (e) => {
+    const r = e.reason;
+    report("rejection", (r && r.message) || r, r && r.stack);
+  });
+  addEventListener("securitypolicyviolation", (e) => {
+    if (/extension/i.test(e.blockedURI)) return;
+    report("csp", `${e.violatedDirective} blocked ${e.blockedURI}`, e.sourceFile ? `${path(e.sourceFile)}:${e.lineNumber}` : "");
+  });
+})();
+
 /* ---------- Analytics: Plausible (no cookies, no personal data). Off until SITE.plausibleDomain is set; honours Do Not Track ---------- */
 if (SITE.plausibleDomain && navigator.doNotTrack !== "1" && /^https?:$/.test(location.protocol) && !/^(localhost|127\.)/.test(location.hostname)) {
   const sc = document.createElement("script");
