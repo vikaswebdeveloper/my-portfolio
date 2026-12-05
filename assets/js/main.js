@@ -206,7 +206,7 @@ document.querySelectorAll(".logo").forEach((el) => {
 });
 
 /* ---------- Theme toggle with circular reveal ---------- */
-const themeBtn = document.getElementById("theme-btn");
+const themeBtn = document.getElementById("theme-button");
 themeBtn.addEventListener("click", () => {
   const next = html.dataset.theme === "dark" ? "light" : "dark";
   const apply = () => { html.dataset.theme = next; localStorage.setItem("theme", next); };
