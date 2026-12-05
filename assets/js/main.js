@@ -306,7 +306,7 @@ links.closest(".bar").addEventListener("animationend", () => restPill(true)); //
 addEventListener("resize", () => placePill(currentEl(), true));
 addEventListener("load", () => restPill(true));
 document.fonts?.ready.then(() => restPill(true));
-document.getElementById("to-top").onclick = () => scrollTo({ top: 0, behavior: "smooth" });
+document.getElementById("to-top-button").onclick = () => scrollTo({ top: 0, behavior: "smooth" });
 
 /* ---------- Fill placeholders: <span data-site="email"> ---------- */
 document.querySelectorAll("[data-site]").forEach((el) => {
