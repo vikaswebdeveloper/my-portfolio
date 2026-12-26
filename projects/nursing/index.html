@@ -87,21 +87,21 @@
   <section><div class="container">
     <div class="section-head"><span class="eyebrow">How it works</span><h2>From outage to all-clear, on its own</h2><p>Six stages, shown here as four steps. The flow is plain code that coordinates the AI, so every stage is predictable.</p></div>
     <div class="steps">
-      <div class="step" data-n="01"><div class="num">👀</div><h3>Watch &amp; detect</h3><p>Every site is health-checked on an interval. Two failures in a row, or a reported error, open an incident.</p></div>
-      <div class="step" data-n="02"><div class="num">🔎</div><h3>Diagnose</h3><p>Agents read the logs and the surrounding code to find what actually broke, in plain language.</p></div>
-      <div class="step" data-n="03"><div class="num">🛠️</div><h3>Fix &amp; test</h3><p>A small patch is written and proven in a sandbox, with a regression test added.</p></div>
-      <div class="step" data-n="04"><div class="num">🚀</div><h3>Deploy &amp; notify</h3><p>The fix goes through your own GitHub, the host redeploys and you get the all-clear by email.</p></div>
+      <div class="step" data-n="01"><h3>Watch &amp; detect</h3><p>Every site is health-checked on an interval. Two failures in a row, or a reported error, open an incident.</p></div>
+      <div class="step" data-n="02"><h3>Diagnose</h3><p>Agents read the logs and the surrounding code to find what actually broke, in plain language.</p></div>
+      <div class="step" data-n="03"><h3>Fix &amp; test</h3><p>A small patch is written and proven in a sandbox, with a regression test added.</p></div>
+      <div class="step" data-n="04"><h3>Deploy &amp; notify</h3><p>The fix goes through your own GitHub, the host redeploys and you get the all-clear by email.</p></div>
     </div>
   </div></section>
 
   <section class="alt"><div class="container">
     <div class="section-head"><span class="eyebrow">What's inside</span><h2>A team of agents with clear jobs</h2></div>
     <div class="grid">
-      <div class="card hover feat"><div class="icon">🤖</div><h3>The agent team</h3>
+      <div class="card hover feat"><h3>The agent team</h3>
         <ul class="list"><li>Bug Hunter and Security Auditor look for problems</li><li>Verifier rejects false positives and corrects severity</li><li>Fixer writes the smallest correct change</li><li>Tester adds one regression test per stage</li><li>PR Writer explains the fix in plain English</li></ul></div>
-      <div class="card hover feat"><div class="icon">📊</div><h3>For site owners</h3>
+      <div class="card hover feat"><h3>For site owners</h3>
         <ul class="list"><li>Dashboard with live status for every watched site</li><li>Scans, findings and reviews with severity ratings</li><li>Maintenance and activity pages</li><li>Usage tracking and GitHub connection settings</li><li>Reports to share with the team</li></ul></div>
-      <div class="card hover feat"><div class="icon">⚙️</div><h3>Under the hood</h3>
+      <div class="card hover feat"><h3>Under the hood</h3>
         <ul class="list"><li>The orchestrator is plain code, not an AI</li><li>Security scanners run first and give the AI leads</li><li>Groq free tier with a model chain, or Claude</li><li>Demo mode with clearly labelled sample findings</li></ul></div>
     </div>
   </div></section>
@@ -109,11 +109,11 @@
   <section><div class="container">
     <div class="section-head"><span class="eyebrow">Security &amp; quality</span><h2>Agents on a leash</h2></div>
     <div class="grid">
-      <div class="card hover feat"><div class="icon">🔐</div><h3>Limited by design</h3>
+      <div class="card hover feat"><h3>Limited by design</h3>
         <ul class="list"><li>Hunters only have read-only tools</li><li>The fixer edits in memory, so files on disk never change</li><li>The tester may only touch test files</li><li>Fixes are proven in a sandbox before they ship</li></ul></div>
-      <div class="card hover feat"><div class="icon">🛡️</div><h3>Accounts &amp; control</h3>
+      <div class="card hover feat"><h3>Accounts &amp; control</h3>
         <ul class="list"><li>Accounts are created by an administrator</li><li>Passwords hashed with bcrypt, sessions signed with JWT</li><li>Auto-merge is opt-in, per site</li><li>An activity log records what the agents did</li></ul></div>
-      <div class="card hover feat"><div class="icon">🧪</div><h3>Tested &amp; deployable</h3>
+      <div class="card hover feat"><h3>Tested &amp; deployable</h3>
         <ul class="list"><li>Backend tests with pytest on a separate test database</li><li>Database changes through Alembic migrations</li><li>One web service serves the API and the website</li><li>A health-check endpoint for the host</li></ul></div>
     </div>
   </div></section>

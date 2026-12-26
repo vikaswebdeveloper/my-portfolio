@@ -65,9 +65,9 @@ const NAV = [
 // Group = [icon, title, subtitle, [[label, link], ...]]
 const MENUS = [
   { label: "More", groups: [
-    ["👤", "Support", "Clients and getting in touch", [["Clients", "clients/"], ["FAQ", "faq/"], ["Contact", "contact/"]]],
-    ["⚖️", "Legal", "Terms of working together", [["Legal overview", "legal/"], ["Privacy Policy", "legal/privacy/"], ["Terms of Service", "legal/terms/"], ["Refund & Cancellation", "legal/refund-policy/"]]],
-    ["📋", "Site info", "Policies about this site", [["Cookie Policy", "legal/cookies/"], ["Disclaimer", "legal/disclaimer/"], ["Accessibility", "legal/accessibility/"], ["Sitemap", "sitemap/"]]],
+    ["", "Support", "Clients and getting in touch", [["Clients", "clients/"], ["FAQ", "faq/"], ["Contact", "contact/"]]],
+    ["", "Legal", "Terms of working together", [["Legal overview", "legal/"], ["Privacy Policy", "legal/privacy/"], ["Terms of Service", "legal/terms/"], ["Refund & Cancellation", "legal/refund-policy/"]]],
+    ["", "Site info", "Policies about this site", [["Cookie Policy", "legal/cookies/"], ["Disclaimer", "legal/disclaimer/"], ["Accessibility", "legal/accessibility/"], ["Sitemap", "sitemap/"]]],
   ]},
 ];
 const root = document.body.dataset.root || "";
@@ -87,7 +87,7 @@ const menuHTML = ({ label, groups }) => `
         <div class="menu">
           ${groups.map(([icon, title, sub, items], i) => `
           <div class="menu-group ${items.some(([, h]) => isActive(h)) ? "has-active" : ""}" style="--i:${i}">
-            <button class="group-head" type="button"><span class="gi">${icon}</span><span class="gt"><strong>${title}</strong><small>${sub}</small></span>${chev}</button>
+            <button class="group-head" type="button"><span class="gt"><strong>${title}</strong><small>${sub}</small></span>${chev}</button>
             <div class="group-links">${items.map(([t, h]) => `<a class="${isActive(h) ? "active" : ""}" href="${root}${h}">${t}</a>`).join("")}</div>
           </div>`).join("")}
         </div>
@@ -140,9 +140,11 @@ const track = (name) => { try { window.plausible && window.plausible(name); } ca
 html.dataset.theme = localStorage.getItem("theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
 
 /* ---------- Logo (K monogram, animated via CSS) ---------- */
-const logoImg = (full) => full
-  ? `<img class="logo-mark" src="${root}assets/img/logo-mark.webp" alt="" width="560" height="217" decoding="async">`
-  : `<img class="logo-hk" src="${root}assets/img/logo-hk.webp" alt="" width="420" height="229" decoding="async">`;
+const logoImg = (full) => {
+  const [cls, n, w, h] = full ? ["logo-mark", "logo-mark", 655, 275] : ["logo-hk", "logo-hk", 655, 275];
+  return `<img class="${cls} lt" src="${root}assets/img/${n}.webp" alt="" width="${w}" height="${h}" decoding="async">` +
+    `<img class="${cls} dk" src="${root}assets/img/${n.replace("hk", "hk-dark").replace("mark", "mark-dark")}.webp" alt="" width="${w}" height="${h}" decoding="async">`;
+};
 // The artwork already contains "HK", so the live wordmark carries the rest of the name (it also adapts to light and dark mode)
 const brandWord = () => { const rest = SITE.brand.split(" ").slice(1).join(" ") || SITE.brand; return `<span>${rest}</span>`; };
 const logo = (full = false) => `<a class="logo" href="${homeHref}" aria-label="${SITE.brand} home">${logoImg(full)}<span class="word">${brandWord()}</span></a>`;
@@ -177,7 +179,6 @@ document.body.insertAdjacentHTML("beforeend", `
     <div class="foot-brand">
       ${logo(true)}
       <p>${SITE.tagline}. Building fast, reliable products for startups and businesses.</p>
-      <div class="badge" style="margin:0"><i></i> Available for new projects</div>
     </div>
     <div><h4>Explore</h4><ul>${EXPLORE.map(([t, h]) => `<li>${link(h, t)}</li>`).join("")}</ul></div>
     <div><h4>Projects</h4><ul>${PROJECTS.map(([t, h]) => `<li>${link(h, t)}</li>`).join("")}<li>${link("projects/", "All 13 projects →")}</li></ul></div>

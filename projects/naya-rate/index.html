@@ -87,21 +87,21 @@
   <section><div class="container">
     <div class="section-head"><span class="eyebrow">How it works</span><h2>From first message to first price list</h2><p>The owner sets up each account, so every shop starts with its own private space.</p></div>
     <div class="steps">
-      <div class="step" data-n="01"><div class="num">💬</div><h3>Request an account</h3><p>The shop tells us its name and how many stores it runs.</p></div>
-      <div class="step" data-n="02"><div class="num">🛡️</div><h3>Owner sets it up</h3><p>The owner creates the account and approves each store with a service period.</p></div>
-      <div class="step" data-n="03"><div class="num">📦</div><h3>Add products and customers</h3><p>Enter items by hand or import customers from a CSV file.</p></div>
-      <div class="step" data-n="04"><div class="num">📲</div><h3>Send today's rates</h3><p>Preview the message and send it on WhatsApp, then check the history.</p></div>
+      <div class="step" data-n="01"><h3>Request an account</h3><p>The shop tells us its name and how many stores it runs.</p></div>
+      <div class="step" data-n="02"><h3>Owner sets it up</h3><p>The owner creates the account and approves each store with a service period.</p></div>
+      <div class="step" data-n="03"><h3>Add products and customers</h3><p>Enter items by hand or import customers from a CSV file.</p></div>
+      <div class="step" data-n="04"><h3>Send today's rates</h3><p>Preview the message and send it on WhatsApp, then check the history.</p></div>
     </div>
   </div></section>
 
   <section class="alt"><div class="container">
     <div class="section-head"><span class="eyebrow">What's inside</span><h2>One product, two roles</h2></div>
     <div class="grid">
-      <div class="card hover feat"><div class="icon">🏪</div><h3>For shop admins</h3>
+      <div class="card hover feat"><h3>For shop admins</h3>
         <ul class="list"><li>Add stores, each with its own products, prices and customers</li><li>Unlimited products and customers per store</li><li>Customer groups and a one-click "send to this group"</li><li>History of every message, with delivered and failed status</li><li>Time left on each store, with warnings in the last 5 days</li></ul></div>
-      <div class="card hover feat"><div class="icon">👑</div><h3>For the owner</h3>
+      <div class="card hover feat"><h3>For the owner</h3>
         <ul class="list"><li>Approve or reject access requests</li><li>Create, suspend and delete admin accounts</li><li>Approve stores and set, extend or end their service period</li><li>Activity log with security events</li><li>Usage dashboard with a 14-day chart and per-store breakdown</li></ul></div>
-      <div class="card hover feat"><div class="icon">⚙️</div><h3>Under the hood</h3>
+      <div class="card hover feat"><h3>Under the hood</h3>
         <ul class="list"><li>API sends go out in small batches, so each request stays within free-hosting limits</li><li>Each recipient is claimed before sending, so a repeat can never send twice</li><li>Live updates poll fast only while you are active</li><li>Rate limits kept in the database, so they hold across servers</li></ul></div>
     </div>
   </div></section>
@@ -109,11 +109,11 @@
   <section><div class="container">
     <div class="section-head"><span class="eyebrow">Security &amp; quality</span><h2>Every shop's data stays its own</h2></div>
     <div class="grid">
-      <div class="card hover feat"><div class="icon">🔐</div><h3>Isolation in the database</h3>
+      <div class="card hover feat"><h3>Isolation in the database</h3>
         <ul class="list"><li>PostgreSQL row-level security for every tenant and store</li><li>Queries run as a low-privilege role scoped by the session</li><li>A store works only while approved and inside its service period</li><li>A code bug cannot leak another shop's rows</li></ul></div>
-      <div class="card hover feat"><div class="icon">🛡️</div><h3>Accounts &amp; messaging</h3>
+      <div class="card hover feat"><h3>Accounts &amp; messaging</h3>
         <ul class="list"><li>scrypt password hashes and an account lock after 5 failures</li><li>Hashed sessions in a secure, httpOnly cookie</li><li>WhatsApp tokens verified with Meta and stored encrypted (AES-256-GCM)</li><li>Strict content security policy and validated input everywhere</li></ul></div>
-      <div class="card hover feat"><div class="icon">🧪</div><h3>Tested</h3>
+      <div class="card hover feat"><h3>Tested</h3>
         <ul class="list"><li>Tenant-isolation tests run the real schema on an in-memory PostgreSQL</li><li>Unit tests for the business rules</li><li>CI runs type checks, tests, a production build and a dependency audit</li><li>Zero known vulnerabilities at build time</li></ul></div>
     </div>
   </div></section>
